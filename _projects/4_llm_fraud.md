@@ -3,7 +3,7 @@ layout: page
 title: LLM Fraud Detection
 description: Transformer-based fraud detection for Arabic text
 img: assets/img/fraud_preview.jpg # Replace with a real image path
-importance: 4
+importance: 6
 category: work
 ---
 

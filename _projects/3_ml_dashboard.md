@@ -3,7 +3,7 @@ layout: page
 title: ML Interpretation Dashboard
 description: Interactive visualization of feature importance using SHAP
 img: assets/img/dashboard_preview.jpg # Replace with a real image path
-importance: 3
+importance: 5
 category: work
 ---
 

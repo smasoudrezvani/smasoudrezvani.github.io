@@ -2,7 +2,7 @@
 layout: page
 title: Algorithmic Trading System
 description: ML research framework for XAUUSD and forex trading strategies
-importance: 7
+importance: 9
 category: work
 ---
 

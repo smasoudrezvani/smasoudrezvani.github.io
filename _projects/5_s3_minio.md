@@ -3,7 +3,7 @@ layout: page
 title: S3-MinIO Starter Kit
 description: Local S3-compatible storage and AWS EC2 deployment
 img: assets/img/minio_preview.jpg # Replace with a real image path
-importance: 5
+importance: 7
 category: work
 ---
 

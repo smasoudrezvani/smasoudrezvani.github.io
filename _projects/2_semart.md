@@ -3,7 +3,7 @@ layout: page
 title: SemArt Digital Heritage
 description: Investigating texture bias in CNNs using historical art datasets
 img: assets/img/semart_preview.jpg # Replace with a real image path
-importance: 2
+importance: 4
 category: work
 ---
 

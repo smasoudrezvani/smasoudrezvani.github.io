@@ -2,7 +2,7 @@
 layout: page
 title: CARE-GNN Reconstruction
 description: Reproducing NeurIPS 2021 graph-based fraud detection from scratch
-importance: 6
+importance: 8
 category: work
 ---
 

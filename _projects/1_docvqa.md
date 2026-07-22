@@ -3,7 +3,7 @@ layout: page
 title: Multimodal DocVQA
 description: Vision-Language Model for Document Question Answering
 img: assets/img/docvqa_preview.jpg # Replace with a real image path
-importance: 1
+importance: 3
 category: work
 ---
 

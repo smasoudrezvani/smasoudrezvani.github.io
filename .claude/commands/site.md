@@ -73,15 +73,15 @@ The CV page (`_pages/cv.md`) uses `cv_format: jsonresume` and reads from `assets
 
 Top-level keys currently used: `basics`, `education`, `work`, `publications`, `projects`, `skills`, `certificates`, `languages`, `interests`.
 
-**Work entries (in order):**
+**Work entries (in order):** (rebased July 2026 on the "CV - Engineer based" / "CV - Science based" resumes)
 
-1. Talk360 — AI Automation Intern (2026-04 → Present)
-2. Baly.iq (Rocket Internet) — Data Scientist (2024-02 → 2025-11)
-3. Snapp! (Rocket Internet) — Data Analyst (2020-09 → 2024-02)
+1. Talk360 — AI Engineer Intern (2026-04 → Present)
+2. Baly.iq (Rocket Internet) — Data Scientist (2023-02 → 2025-11)
+3. Snapp! (Rocket Internet) — Data Analyst (2020-09 → 2023-02)
 
 **Certifications:** 7 entries (Udemy AI Engineer, ByteByteGo ML System Design, Stanford CME295, Stanford CS336, Arvancloud DevOps, Coursera Algorithms, Udemy R stats).
 
-**Projects in resume.json:** DocVQA, SemArt, ML Interpretation Dashboard, Algorithmic Trading System, LLM Arabic Fraud Detection, CARE-GNN Reconstruction.
+**Projects in resume.json:** Learning-to-Rank News Recommender (mind-ltr), LLM Support-Ticket Triage (llm-ticket-triage), DocVQA, SemArt, ML Interpretation Dashboard, Algorithmic Trading System, LLM Arabic Fraud Detection, CARE-GNN Reconstruction.
 
 ### Dynamic PDF generation
 
@@ -218,15 +218,17 @@ Notes created with the help of NotebookLM from podcast-style audio overviews of 
 
 ## Existing Projects (`_projects/`)
 
-| File                | Title                       | importance | Notes                                 |
-| ------------------- | --------------------------- | ---------- | ------------------------------------- |
-| `1_docvqa.md`       | Multimodal DocVQA           | 1          | img: assets/img/docvqa_preview.png    |
-| `2_semart.md`       | SemArt Digital Heritage     | 2          | img: assets/img/semart_preview.png    |
-| `3_ml_dashboard.md` | ML Interpretation Dashboard | 3          | img: assets/img/dashboard_preview.png |
-| `4_llm_fraud.md`    | LLM Fraud Detection         | 4          | img: assets/img/fraud_preview.png     |
-| `5_s3_minio.md`     | S3-MinIO Starter Kit        | 5          | img: assets/img/minio_preview.png     |
-| `6_care_gnn.md`     | CARE-GNN Reconstruction     | 6          | no img (source image not available)   |
-| `7_algo_trading.md` | Algorithmic Trading System  | 7          | no img (source image not available)   |
+| File                | Title                             | importance | Notes                                 |
+| ------------------- | --------------------------------- | ---------- | ------------------------------------- |
+| `8_news_recsys.md`  | Learning-to-Rank News Recommender | 1          | no img; github: mind-ltr              |
+| `9_llm_triage.md`   | LLM Support-Ticket Triage         | 2          | no img; github: llm-ticket-triage     |
+| `1_docvqa.md`       | Multimodal DocVQA                 | 3          | img: assets/img/docvqa_preview.png    |
+| `2_semart.md`       | SemArt Digital Heritage           | 4          | img: assets/img/semart_preview.png    |
+| `3_ml_dashboard.md` | ML Interpretation Dashboard       | 5          | img: assets/img/dashboard_preview.png |
+| `4_llm_fraud.md`    | LLM Fraud Detection               | 6          | img: assets/img/fraud_preview.png     |
+| `5_s3_minio.md`     | S3-MinIO Starter Kit              | 7          | img: assets/img/minio_preview.png     |
+| `6_care_gnn.md`     | CARE-GNN Reconstruction           | 8          | no img (source image not available)   |
+| `7_algo_trading.md` | Algorithmic Trading System        | 9          | no img (source image not available)   |
 
 **Important:** Project `img:` fields must reference files that actually exist in `assets/img/`. The build uses imagemagick to generate `-800.webp` and `-1400.webp` variants. If the source file is missing, the build produces broken WebP links that fail the `check-links-on-site` CI check. Omit `img:` rather than pointing to a non-existent file.
 

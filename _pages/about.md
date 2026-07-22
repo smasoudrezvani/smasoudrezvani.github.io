@@ -2,7 +2,7 @@
 layout: about
 title: About
 permalink: /
-subtitle: ML Engineer | Data Scientist | MSc Student at UvA
+subtitle: ML Engineer | Data Scientist
 
 profile:
   align: right
@@ -26,12 +26,12 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I am **Masoud Rezvani** (Masoud Rezvaninejad), an ML Engineer and Data Scientist currently completing my MSc in Data Science at the University of Amsterdam (UvA). My focus is on building production-grade ML systems — reading a paper, turning it into working code, and shipping it.
+I am **Masoud Rezvani** (Masoud Rezvaninejad), an ML Engineer with 5+ years in data, ~3 of them deploying and operating production ML systems. MSc in Data Science from the University of Amsterdam. Currently an **AI Engineer Intern at Talk360**; previously fraud-detection and pricing models at **Baly.iq** and **Snapp!** scoring ~200K trips/day (~$500K/year prevented losses).
 
-I am currently an **AI Automation Intern at Talk360**, where I built an HR policy assistant using hybrid RAG (ChromaDB semantic search + BM25 keyword retrieval) reranked by a Cross-Encoder, achieving 98% faithfulness on a 22-question golden dataset. I also designed a semantic caching layer to cut repeat-query API costs, an LLM-as-judge regression pipeline (GPT-4o) for pre-deploy validation, and autonomous LangChain + Gemini agents that interpret execution logs and diagnose system failures.
+**What I'm building:**
 
-Previously, as a **Data Scientist at Baly.iq** (Rocket Internet), I built XGBoost and logistic regression fraud-detection models reaching 95% accuracy, contributing to an estimated $500K in annual savings. I deployed containerised fraud-detection services with Docker and Ansible across multi-server environments, maintained AWS EC2 infrastructure (Grafana, Airflow, Netdata), and improved MySQL/PostgreSQL query performance by 20% using Percona PMM. At **Snapp!** before that, I applied CNNs and GNNs to detect fraud patterns and fraud rings, improving detection efficiency by 10%, and built the Airflow/Docker pipeline infrastructure that later went into production at Baly.iq.
+- **[Learning-to-Rank News Recommender](https://github.com/smasoudrezvani/mind-ltr)** — hybrid BM25 + FAISS candidate generation into a LambdaMART ranker with MMR diversity; position-bias correction via IPW (+6% NDCG@10).
+- **[LLM Support-Ticket Triage](https://github.com/smasoudrezvani/llm-ticket-triage)** — Llama-3.2-3B fine-tuned with 4-bit QLoRA for structured-JSON classification (99% eval token accuracy, 0.75% of params trained).
+- **Production RAG at Talk360** — hybrid retrieval + cross-encoder reranking, 98% faithfulness, prompt-injection defenses.
 
-My **MSc thesis** investigates the Muon optimizer — evaluating its geometry on symbolic regression loss surfaces and its behaviour in high-dimensional LLM fine-tuning via LoRA. I have a published paper in _Expert Systems with Applications_ (ESWA, October 2025): **WDAE-GAN**, a hybrid dual-autoencoder GAN with wavelet denoising for credit card fraud detection ([DOI: 10.1016/j.eswa.2025.130078](https://doi.org/10.1016/j.eswa.2025.130078)).
-
-**Technical stack:** Python · PyTorch · HuggingFace · LangChain · MLflow · FastAPI · Docker · Airflow · AWS · ChromaDB · PostgreSQL · Rust (intermediate)
+Published in _Expert Systems with Applications_ (2025): **WDAE-GAN** for credit-card fraud detection ([DOI](https://doi.org/10.1016/j.eswa.2025.130078)).
