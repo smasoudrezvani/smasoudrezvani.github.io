@@ -50,6 +50,21 @@ Series pages (`nav: false`) live under `/notes/<series-id>/`.
 
 ---
 
+## About Page (`_pages/about.md`)
+
+Redesigned July 2026 to a **minimal featured-projects layout** (chosen by Masoud over prose alternatives). Structure — keep it this way unless he asks otherwise:
+
+1. Subtitle: `ML Engineer | Data Scientist` (no student wording — MSc is completed)
+2. One short intro paragraph (identity, 5+ yrs experience, MSc from UvA, current role at Talk360, past Baly/Snapp with ~200K trips/day and ~$500K/yr numbers)
+3. A **"What I'm building:"** bullet list of 3 flagship items: Learning-to-Rank News Recommender ([mind-ltr](https://github.com/smasoudrezvani/mind-ltr)), LLM Support-Ticket Triage ([llm-ticket-triage](https://github.com/smasoudrezvani/llm-ticket-triage)), Production RAG at Talk360
+4. One closing line for the ESWA publication (WDAE-GAN)
+
+No "Technical stack" line — deliberately removed; skills live on the CV page only.
+
+**Tilde/strikethrough trap:** literal `~` (meaning "approximately") must be escaped as `\~` in markdown content. Two unescaped `~` in one paragraph get paired by Prettier ≥3.9 into `~~...~~` (GFM strikethrough), silently striking through the text between them. This bit the About page once already (`~200K ... ~$500K` → struck-through).
+
+---
+
 ## Social Links (`_data/socials.yml`)
 
 ```yaml
@@ -245,7 +260,35 @@ Available project preview images in `assets/img/`: `docvqa_preview.png`, `semart
 
 ### Prettier line-ending side-effect (Windows)
 
-Running `npx prettier . --write` on Windows normalises line endings from LF to CRLF across all touched files. This causes VS Code to show many existing posts as modified (orange **M**) even though **no actual content changed**. `git diff` will show only `LF will be replaced by CRLF` warnings with no content diff lines. This is expected — **do commit these files** (git normalises back to LF in the object store; Linux CI sees clean files). The CI Prettier check passes because it runs on Linux which produces LF.
+Running `npx prettier . --write` on Windows normalises line endings from LF to CRLF across all touched files. This causes VS Code to show many existing posts as modified (orange **M**) even though **no actual content changed**. `git diff` will show only `LF will be replaced by CRLF` warnings with no content diff lines. This is expected — **do commit these files** (git normalises back to LF in the object store; Linux CI sees clean files). The CI Prettier check passes because it runs on Linux which produces LF. To see only real content changes, use `git diff --ignore-cr-at-eol`.
+
+### Prettier version drift vs CI (recurring failure mode)
+
+The CI workflow (`.github/workflows/prettier.yml`) installs the **latest** `prettier` + `@shopify/prettier-plugin-liquid` fresh on every run — it does NOT use the versions pinned in `package.json`. So whenever a new Prettier release changes formatting rules, CI starts failing even though the local check passes. This caused failures in June–July 2026 (fixed 2026-07-22 by bumping local to prettier 3.9.6 / plugin 1.11.0 and reformatting `_layouts/bib.liquid`).
+
+**If the "Prettier code formatter" CI check fails but local `--check` passes:**
+
+1. `npm install --save-dev --save-exact prettier@latest @shopify/prettier-plugin-liquid@latest`
+2. `npx prettier . --write`, then review `git diff --ignore-cr-at-eol` — watch for semantic damage (e.g. the `~` → `~~` strikethrough pairing described in the About Page section).
+3. Commit the version bump together with the reformats.
+
+**To reproduce CI exactly on Windows** (CI checks out LF; local working copy is CRLF): create an LF worktree and check there:
+
+```bash
+git -c core.autocrlf=false worktree add /tmp/ci-check HEAD --detach
+# junction node_modules into it, then: npx prettier . --check
+git worktree remove --force /tmp/ci-check   # when done
+```
+
+Note: history shows `main` frequently gets bot commits ("Update Google Scholar citations", "Auto update markdown TOC") between local commits — expect `git push` to be rejected and use `git pull --rebase origin main` before pushing.
+
+---
+
+## Local Dev Environment (VS Code & Python)
+
+- `.vscode/settings.json` (committed) exists to keep `bin/update_scholar_citations.py` free of false-positive errors in VS Code. It (a) silences Pylance `reportMissingImports`/`reportMissingModuleSource` and (b) passes `--ignore-missing-imports` to the mypy extension. Multiple checkers run in this workspace (Pylance, mypy, plus one that queries the interpreter directly), so **red files in the Explorer = error diagnostics, not git status** (git-ignored files are gray).
+- The script's real deps (`pyyaml`, `types-PyYAML`, `scholarly`) are installed into the local Python 3.13 interpreter (`AppData/Local/Programs/Python/Python313`) via `uv pip install --python <path>` — they are otherwise CI-only (`requirements.txt`).
+- `bin/update_scholar_citations.py` has an explicit `citation_data: dict[str, dict]` annotation (line ~64); without it mypy infers an over-narrow type and errors on the nested assignment. Keep the annotation if the file is ever synced from upstream al-folio.
 
 ---
 
