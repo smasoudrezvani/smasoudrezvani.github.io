@@ -61,7 +61,7 @@ def get_scholar_citations() -> None:
             )
 
     existing_data = None
-    citation_data = {"metadata": {"last_updated": today}, "papers": {}}
+    citation_data: dict[str, dict] = {"metadata": {"last_updated": today}, "papers": {}}
 
     scholarly.set_timeout(15)
     scholarly.set_retries(3)

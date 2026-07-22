@@ -26,7 +26,7 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I am **Masoud Rezvani** (Masoud Rezvaninejad), an ML Engineer with 5+ years in data, ~3 of them deploying and operating production ML systems. MSc in Data Science from the University of Amsterdam. Currently an **AI Engineer Intern at Talk360**; previously fraud-detection and pricing models at **Baly.iq** and **Snapp!** scoring ~200K trips/day (~$500K/year prevented losses).
+I am **Masoud Rezvani** (Masoud Rezvaninejad), an ML Engineer with 5+ years in data, ~3 of them deploying and operating production ML systems. MSc in Data Science from the University of Amsterdam. Currently an **AI Engineer Intern at Talk360**; previously fraud-detection and pricing models at **Baly.iq** and **Snapp!** scoring \~200K trips/day (\~$500K/year prevented losses).
 
 **What I'm building:**
 
