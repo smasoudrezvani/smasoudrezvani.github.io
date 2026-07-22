@@ -425,6 +425,16 @@ ninja.data = [{
           description: "ML research framework for XAUUSD and forex trading strategies",
           section: "Projects",handler: () => {
               window.location.href = "/projects/7_algo_trading/";
+            },},{id: "projects-learning-to-rank-news-recommender",
+          title: 'Learning-to-Rank News Recommender',
+          description: "Hybrid retrieval + LambdaMART ranking on Microsoft MIND with position-bias correction",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/8_news_recsys/";
+            },},{id: "projects-llm-support-ticket-triage",
+          title: 'LLM Support-Ticket Triage',
+          description: "Llama-3.2-3B fine-tuned with 4-bit QLoRA for structured-JSON ticket classification",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_llm_triage/";
             },},{id: "teachings-data-science-fundamentals",
           title: 'Data Science Fundamentals',
           description: "This course covers the foundational aspects of data science, including data collection, cleaning, analysis, and visualization. Students will learn practical skills for working with real-world datasets.",
