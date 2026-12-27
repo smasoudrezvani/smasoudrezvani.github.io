@@ -1,0 +1,109 @@
+{% comment %}
+  Canvas headers for inner pages. `page.hero` picks one; see _data/hero.yml for the list.
+{% endcomment %}
+{% assign kind = page.hero %}
+{% assign caption = site.data.hero.captions[kind] %}
+{% assign scripts = '' %}
+
+{% if kind == 'map' %}
+  {% include hero/data.liquid graph=true %}
+  <section class="hero-card container" id="map">
+    <h1>{{ page.title }}</h1>
+    <p class="hero-sub">{{ page.description }}</p>
+    <canvas aria-label="Map of projects, notes, the reading list and publications"></canvas>
+    <div class="tip" hidden></div>
+    <div class="legend">
+      <button type="button" data-g="projects"><i style="background: var(--acc)"></i>Projects</button>
+      <button type="button" data-g="notes"><i style="background: var(--link)"></i>Notes</button>
+      <button type="button" data-g="reading"><i style="background: var(--violet)"></i>Reading list</button>
+      <button type="button" data-g="research"><i style="background: var(--ok)"></i>Publications</button>
+    </div>
+    <p class="cap">{{ caption }}</p>
+  </section>
+  {% assign scripts = 'map' %}
+{% elsif kind == 'constellation' %}
+  {% include hero/data.liquid graph=true %}
+  <section class="hero-full" id="orbit">
+    <canvas aria-label="Rotating map of everything on this site"></canvas>
+    <div class="scrim"></div>
+    <div class="over">
+      <h1>{{ page.title }}</h1>
+      <p class="hero-sub">{{ page.description }}</p>
+      <p class="cap">{{ caption }}</p>
+    </div>
+    <div class="tip" hidden></div>
+  </section>
+  {% assign scripts = 'fx,orbit' %}
+{% elsif kind == 'name-map' %}
+  {% include hero/data.liquid graph=true %}
+  <section class="hero-full hero-centred" id="assemble">
+    <canvas aria-label="Dots that spell the name, then form a map of the site"></canvas>
+    <div class="over">
+      <h1>{{ page.title }}</h1>
+      <div class="hero-row">
+        <button type="button" class="hbtn" data-mode="name" aria-pressed="true">Name</button>
+        <button type="button" class="hbtn" data-mode="map" aria-pressed="false">Map</button>
+      </div>
+      <p class="cap">{{ caption }}</p>
+    </div>
+    <div class="tip" hidden></div>
+  </section>
+  {% assign scripts = 'fx,assemble' %}
+{% elsif kind == 'race' %}
+  <section class="hero-card" id="race">
+    <canvas aria-label="Paths of AdamW and Muon across a loss surface"></canvas>
+    <div class="score">
+      <span><i style="background: var(--acc)"></i>Muon <code class="muon">0</code></span>
+      <span><i style="background: var(--link)"></i>AdamW <code class="adam">0</code></span>
+      <span>step <code class="step">0</code></span>
+      <button type="button" class="hbtn replay">Replay</button>
+    </div>
+    <p class="cap">{{ caption }}</p>
+  </section>
+  {% assign scripts = 'optim,race' %}
+{% elsif kind == 'flow' or kind == 'terrain' %}
+  <section class="hero-full" id="{{ kind }}">
+    {% if kind == 'flow' %}
+      <canvas class="trail"></canvas>
+      <canvas class="paths" aria-label="Streams flowing down a loss surface, with AdamW and Muon racing"></canvas>
+    {% else %}
+      <canvas aria-label="Three-dimensional loss surface with AdamW and Muon rolling down it"></canvas>
+    {% endif %}
+    <div class="scrim"></div>
+    <div class="over">
+      <h1>{{ page.title }}</h1>
+      <p class="hero-sub">{{ page.description }}</p>
+      <div class="score">
+        <span><i style="background: var(--acc)"></i>Muon <code class="muon">0</code></span>
+        <span><i style="background: var(--ink)"></i>AdamW <code class="adam">0</code></span>
+      </div>
+      <div class="hero-row"><button type="button" class="hbtn replay">Replay</button></div>
+      <p class="cap">{{ caption }}</p>
+    </div>
+  </section>
+  {% capture scripts %}fx,optim,{{ kind }}{% endcapture %}
+{% elsif kind == 'rl' or kind == 'game' or kind == 'ddia' or kind == 'reading' %}
+  {% if kind == 'reading' %}
+    {% include hero/data.liquid %}
+  {% endif %}
+  <section class="hero-full" id="scene" data-scene="{{ kind }}">
+    <canvas aria-label="{{ caption }}"></canvas>
+    <div class="scrim"></div>
+    <div class="over">
+      <h1>{{ page.title }}</h1>
+      <p class="hero-sub">{{ page.description }}</p>
+      <p class="cap">{{ caption }}</p>
+    </div>
+    <div class="tip" hidden></div>
+  </section>
+  {% assign scripts = 'fx,scenes' %}
+{% endif %}
+
+{% if scripts != '' %}
+  <script src="{{ '/assets/js/hero/base.js' | relative_url | bust_file_cache }}"></script>
+  {% assign script_names = scripts | split: ',' %}
+  {% for name in script_names %}
+    {% capture path %}/assets/js/hero/{{ name }}.js{% endcapture %}
+    <script src="{{ path | relative_url | bust_file_cache }}"></script>
+  {% endfor %}
+{% endif %}

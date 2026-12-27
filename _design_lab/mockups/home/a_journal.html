@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Journal: Masoud Rezvani</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0e1014; --ink:#ecebe6; --soft:#9a9da6; --line:#262a33; --link:#a9bcff;
+  --acc:#8fa8ff; --bar:#3a4050; --panel:#14171d; }
+[data-theme="light"] { --bg:#f7f6f2; --ink:#1b1c20; --soft:#5d606a; --line:#dcdad2;
+  --link:#2f47b8; --acc:#4159c9; --bar:#c9c8c0; --panel:#fffefa; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.top { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; padding: 14px 24px;
+  border-bottom: 1px solid var(--line); font-size: 15px; }
+.top a { color: var(--soft); text-decoration: none; }
+.top a:hover { color: var(--ink); }
+.top button { margin-left: auto; font: inherit; color: var(--ink); background: none;
+  border: 1px solid var(--line); border-radius: 4px; padding: 5px 12px; cursor: pointer; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.chart { display: block; width: 100%; height: auto; }
+.chart text { font: 13px var(--chart-font, system-ui), sans-serif; fill: var(--ink); }
+.chart .axis { fill: var(--soft); font-size: 12px; }
+.chart .grid { stroke: var(--line); }
+.chart .bar { fill: var(--bar); }
+.chart .bar.hi { fill: var(--acc); }
+.chart .ci { stroke: var(--ink); stroke-width: 1.2; }
+.cap { font-size: 14px; color: var(--soft); margin: 6px 0 0; }
+.open { font-size: 0.85em; color: var(--soft); border: 1px solid var(--line);
+  border-radius: 3px; padding: 0 5px; white-space: nowrap; }
+
+body { font: 17px/1.65 "IBM Plex Sans", sans-serif; --chart-font: "IBM Plex Mono"; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px 90px; }
+h1 { font: 400 clamp(48px, 7vw, 82px)/1 Newsreader, serif; margin: 70px 0 14px; letter-spacing: -0.02em; }
+.kick, .num, .meta { font: 500 12px/1.6 "IBM Plex Mono", monospace; letter-spacing: 0.1em; text-transform: uppercase; }
+.kick { color: var(--acc); }
+.intro { max-width: 34em; }
+.num { color: var(--soft); border-top: 1px solid var(--line); padding-top: 10px; margin: 62px 0 26px; }
+.meta { color: var(--soft); margin: 0 0 6px; }
+h2 { font: 600 clamp(30px, 3.6vw, 44px)/1.1 Newsreader, serif; margin: 0 0 12px; }
+h3 { font: 600 21px/1.25 Newsreader, serif; margin: 0 0 6px; }
+.split { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 40px; }
+.fig { background: var(--panel); border: 1px solid var(--line); padding: 20px; margin: 22px 0 14px; }
+.side article { border-bottom: 1px solid var(--line); padding: 0 0 20px; margin: 0 0 20px; font-size: 15px; }
+.side p { margin: 0; color: var(--soft); }
+.row { display: grid; grid-template-columns: 120px minmax(0, 1fr) 90px; gap: 18px; padding: 16px 0;
+  border-bottom: 1px solid var(--line); }
+.row .t { font: 600 20px/1.35 Newsreader, serif; }
+@media (max-width: 820px) { .split { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+</style>
+
+<script>
+const root = document.documentElement;
+function flip() {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("lab-theme", root.dataset.theme); } catch (e) {}
+}
+try { root.dataset.theme = localStorage.getItem("lab-theme") || "dark"; } catch (e) {}
+</script>
+</head>
+<body>
+<div class="top"><a href="index.html">All options</a><a href="#research">Research</a><a href="#writing">Writing</a><a href="#experience">Experience</a><button type="button" onclick="flip()">Light / dark</button></div>
+<div class="wrap">
+<h1>Masoud Rezvani</h1>
+<p class="kick">ML engineer &middot; Amsterdam</p>
+<p class="intro">I work on post-training and evaluation. Before that I spent about three years building and running fraud and pricing models on live ride-hailing traffic. MSc in Data Science, University of Amsterdam.</p>
+<div class="links"><a href="https://github.com/smasoudrezvani">GitHub</a><a href="https://scholar.google.com/citations?user=V1flNroAAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/smasoudrezvani">LinkedIn</a><a href="../../../assets/pdf/Masoud_Rezvaninejad_CV.pdf">CV</a></div>
+<p class="num" id="research">01 &middot; Featured</p>
+<div class="split">
+<article>
+<p class="meta">Experiment &middot; Dec 2026</p>
+<h2><a href="https://trl-text2sql-grpo-site.vercel.app/">Teaching a small model to write SQL with reinforcement learning</a></h2>
+<p>Fine-tuning, then GRPO with a reward that runs the query. Fine-tuning does most of the work. GRPO adds 1.8 points on top, in a single training run.</p>
+<div class="fig"><svg class="chart" viewBox="0 0 680 180" width="100%" role="img" aria-label="Execution accuracy on BIRD dev for four models"><line class="grid" x1="130.0" x2="130.0" y1="6" y2="156"/><text class="axis" x="130.0" y="172" text-anchor="middle">0%</text><line class="grid" x1="292.0" x2="292.0" y1="6" y2="156"/><text class="axis" x="292.0" y="172" text-anchor="middle">20%</text><line class="grid" x1="454.0" x2="454.0" y1="6" y2="156"/><text class="axis" x="454.0" y="172" text-anchor="middle">40%</text><line class="grid" x1="616.0" x2="616.0" y1="6" y2="156"/><text class="axis" x="616.0" y="172" text-anchor="middle">60%</text><text class="lab" x="120" y="25" text-anchor="end">Base model</text><rect class="bar" x="130" y="13" width="291.5" height="17"/><line class="ci" x1="403.0" x2="440.5" y1="21.5" y2="21.5"/><line class="ci" x1="403.0" x2="403.0" y1="17" y2="26"/><line class="ci" x1="440.5" x2="440.5" y1="17" y2="26"/><text class="val" x="446.5" y="25.5">36.0%</text><text class="lab" x="120" y="61" text-anchor="end">GRPO only</text><rect class="bar" x="130" y="49" width="403.4" height="17"/><line class="ci" x1="513.4" x2="553.5" y1="57.5" y2="57.5"/><line class="ci" x1="513.4" x2="513.4" y1="53" y2="62"/><line class="ci" x1="553.5" x2="553.5" y1="53" y2="62"/><text class="val" x="559.5" y="61.5">49.8%</text><text class="lab" x="120" y="97" text-anchor="end">SFT</text><rect class="bar" x="130" y="85" width="427.7" height="17"/><line class="ci" x1="537.6" x2="578.3" y1="93.5" y2="93.5"/><line class="ci" x1="537.6" x2="537.6" y1="89" y2="98"/><line class="ci" x1="578.3" x2="578.3" y1="89" y2="98"/><text class="val" x="584.3" y="97.5">52.8%</text><text class="lab" x="120" y="133" text-anchor="end">SFT, then GRPO</text><rect class="bar hi" x="130" y="121" width="442.5" height="17"/><line class="ci" x1="552.4" x2="592.6" y1="129.5" y2="129.5"/><line class="ci" x1="552.4" x2="552.4" y1="125" y2="134"/><line class="ci" x1="592.6" x2="592.6" y1="125" y2="134"/><text class="val" x="598.6" y="133.5">54.6%</text></svg><p class="cap">Execution accuracy on BIRD dev, 1,534 questions on databases not seen in training. 95% bootstrap intervals, one training run per model.</p></div>
+<div class="links"><a href="https://trl-text2sql-grpo-site.vercel.app/">Read the write-up</a><a href="https://github.com/smasoudrezvani/trl-text2sql-grpo">Code</a><a href="https://huggingface.co/datasets/smasoudrezvani/trl-text2sql-grpo-bird-dev-results">Per-question results</a></div>
+</article>
+<div class="side">
+<article><p class="meta">Paper &middot; Expert Systems with Applications</p>
+<h3><a href="https://doi.org/10.1016/j.eswa.2025.130078">WDAE-GAN for credit-card fraud detection</a></h3>
+<p>Dual autoencoder and GAN framework with wavelet denoising.</p></article>
+<article><p class="meta">Open source &middot; Dec 2026</p><h3>Bug fixes for vLLM</h3><p><a href="https://github.com/vllm-project/vllm/pull/77599">Apply LoRA adapters on the packed qkv projection of Phi-3, Phi-4 and StarCoder</a> <span class="open">open PR</span><br><a href="https://github.com/vllm-project/vllm/pull/75850">Fix unreachable structured-output choices that share a prefix</a> <span class="open">open PR</span></p></article>
+<article><p class="meta">Project</p><h3><a href="https://github.com/smasoudrezvani/mind-ltr">Learning-to-rank news recommender</a></h3>
+<p>BM25 and FAISS retrieval, LambdaMART ranking, position-bias correction.</p></article>
+<article><p class="meta">MSc thesis</p><h3>Muon against AdamW</h3><p>Preprint in preparation.</p></article>
+</div>
+</div>
+<p class="num" id="writing">02 &middot; Notes</p>
+<div class="row"><span class="meta">Jun 2026</span><span class="t">Designing Data-Intensive Applications</span><span class="meta">14 parts</span></div><div class="row"><span class="meta">Apr 2026</span><span class="t">Game theory</span><span class="meta">6 parts</span></div><div class="row"><span class="meta">Apr 2026</span><span class="t">Reinforcement learning</span><span class="meta">8 parts</span></div><div class="row"><span class="meta">Mar 2026</span><span class="t">Paper deep-dives</span><span class="meta">2 posts</span></div>
+<p class="num" id="experience">03 &middot; Experience</p>
+<div class="row"><span class="meta">2026 to now</span><span><span class="t">AI Engineer Intern, Talk360</span><br>Retrieval system, agents for abuse alerts, LLM-as-judge regression checks.</span><span></span></div><div class="row"><span class="meta">2023 to 2025</span><span><span class="t">Data Scientist, Baly.iq</span><br>Fraud detection and surge pricing in production; switchback A/B tests.</span><span></span></div><div class="row"><span class="meta">2020 to 2023</span><span><span class="t">Data Analyst, Snapp!</span><br>Trip, cancellation and fraud dashboards; SQL on large event data.</span><span></span></div>
+</div>
+</body>
+</html>

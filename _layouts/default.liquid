@@ -16,12 +16,26 @@
   </head>
 
   <!-- Body -->
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+  {% comment %} The optimiser race sits under a post's title; every other header goes above the page. {% endcomment %}
+  {% assign top_hero = page.hero %}
+  {% if page.hero == 'race' and page.layout == 'post' %}
+    {% assign top_hero = null %}
+  {% endif %}
+  {% if site.data.hero.enabled == false %}
+    {% assign top_hero = null %}
+  {% endif %}
+  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}{% if top_hero == 'video' %} has-head{% elsif top_hero %} has-banner{% endif %}">
     <!-- Header -->
     {% include header.liquid %}
 
+    {% if top_hero == 'video' %}
+      {% include hero/head.liquid %}
+    {% elsif top_hero %}
+      {% include hero/scene.liquid %}
+    {% endif %}
+
     <!-- Content -->
-    <div class="container mt-5" role="main">
+    <div class="container mt-5" role="main" id="content">
       {% if page.toc and page.toc.sidebar %}
         {% if page.toc.sidebar == 'right' %}
           <div class="row">

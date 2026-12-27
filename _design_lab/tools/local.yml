@@ -1,0 +1,4 @@
+# Overrides for a local build, used together with _config.yml by build_preview.py.
+url: http://localhost:4000
+imagemagick:
+  enabled: false # build_preview.py makes the .webp copies itself when ImageMagick is not installed

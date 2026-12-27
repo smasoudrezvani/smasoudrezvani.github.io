@@ -1,4 +1,5 @@
 ---
+hero: game
 layout: page
 permalink: /notes/game-theory/
 title: "Game Theory"

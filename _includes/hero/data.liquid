@@ -1,0 +1,70 @@
+{% comment %}
+  Data for the backgrounds, built from the site's own content: a node and link list for the maps,
+  and the reading list for the paper dots. Embedded as JSON and read by assets/js/hero/base.js.
+{% endcomment %}
+{% assign projects = site.projects | sort: 'importance' %}
+{% assign groups = site.data.papers | group_by: 'category' | sort: 'name' %}
+
+{%- capture nodes -%}
+  {"id":"me","label":{{ site.data.hero.name | jsonify }},"g":"me","level":0,"r":14,"url":""},
+  {"id":"projects","label":"Projects","g":"projects","level":1,"r":12,"url":{{ '/projects/' | relative_url | jsonify }}},
+  {"id":"notes","label":"Notes","g":"notes","level":1,"r":12,"url":{{ '/notes/' | relative_url | jsonify }}},
+  {"id":"reading","label":"Reading list","g":"reading","level":1,"r":12,"url":{{ '/reading-list/' | relative_url | jsonify }}},
+  {"id":"research","label":"Publications","g":"research","level":1,"r":12,"url":{{ '/publications/' | relative_url | jsonify }}}
+  {%- for project in projects -%}
+    ,{"id":"p{{ forloop.index0 }}","label":{{ project.title | jsonify }},"g":"projects","level":2,"r":7,"url":{{ project.url | relative_url | jsonify }}}
+  {%- endfor -%}
+  {%- for item in site.data.hero.research -%}
+    ,{"id":"w{{ forloop.index0 }}","label":{{ item.label | jsonify }},"g":"research","level":2,"r":8,"url":{{ item.url | relative_url | jsonify }}}
+  {%- endfor -%}
+  {%- for series in site.data.series -%}
+    ,{"id":{{ series.id | jsonify }},"label":{{ series.title | jsonify }},"g":"notes","level":2,"r":8,"url":{{ series.url | relative_url | jsonify }}}
+    {%- assign series_posts = site.posts | where: 'series', series.id -%}
+    {%- for post in series_posts -%}
+      ,{"id":"{{ series.id }}-{{ forloop.index0 }}","label":{{ post.title | jsonify }},"g":"notes","level":3,"r":3.5,"url":{{ post.url | relative_url | jsonify }}}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- for group in groups -%}
+    {%- assign category = group.name | default: 'Other' -%}
+    ,{"id":"cat{{ forloop.index0 }}","label":{{ category | prepend: 'Reading list: ' | jsonify }},"g":"reading","level":2,"r":5,"url":{{ '/reading-list/' | relative_url | jsonify }}}
+    {%- assign group_index = forloop.index0 -%}
+    {%- for paper in group.items -%}
+      ,{"id":"r{{ group_index }}-{{ forloop.index0 }}","label":{{ paper.title | jsonify }},"g":"reading","level":3,"r":2.8,"url":{{ '/reading-list/' | relative_url | jsonify }}}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- capture links -%}
+  ["me","projects"],["me","notes"],["me","reading"],["me","research"]
+  {%- for project in projects -%}
+    ,["projects","p{{ forloop.index0 }}"]
+  {%- endfor -%}
+  {%- for item in site.data.hero.research -%}
+    ,["research","w{{ forloop.index0 }}"]
+  {%- endfor -%}
+  {%- for series in site.data.series -%}
+    ,["notes",{{ series.id | jsonify }}]
+    {%- assign series_posts = site.posts | where: 'series', series.id -%}
+    {%- for post in series_posts -%}
+      ,[{{ series.id | jsonify }},"{{ series.id }}-{{ forloop.index0 }}"]
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- for group in groups -%}
+    ,["reading","cat{{ forloop.index0 }}"]
+    {%- assign group_index = forloop.index0 -%}
+    {%- for paper in group.items -%}
+      ,["cat{{ group_index }}","r{{ group_index }}-{{ forloop.index0 }}"]
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- capture papers -%}
+  {%- for paper in site.data.papers -%}
+    {%- unless forloop.first -%},{%- endunless -%}
+    {"title":{{ paper.title | jsonify }},"category":{{ paper.category | default: 'Other' | jsonify }}}
+  {%- endfor -%}
+{%- endcapture -%}
+
+<script type="application/json" id="hero-data">
+  {% if include.graph %}{"nodes":[{{ nodes }}],"links":[{{ links }}]}{% else %}{"papers":[{{ papers }}]}{% endif %}
+</script>

@@ -59,6 +59,10 @@ layout: default
     </p>
   </header>
 
+  {% if page.hero == 'race' and site.data.hero.enabled != false %}
+    {% include hero/scene.liquid %}
+  {% endif %}
+
   <article class="post-content">
     {% if page.toc and page.toc.beginning %}
       <div id="table-of-contents">

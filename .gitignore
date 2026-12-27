@@ -13,3 +13,14 @@ assets/rendercv/rendercv_output/*.typ
 Gemfile.lock
 node_modules/
 vendor
+
+# Design work kept in the repo (_design_lab/PLAYBOOK.md). `vendor` above must not hide its copies.
+!_design_lab/mockups/vendor/
+# A screen recording of another designer's work: style reference only, never published.
+_design_lab/mockups/motion/Recording*.mp4
+# Render and build by-products.
+__pycache__/
+librender.so
+*.mkv
+_design_lab/mockups/motion/particle-head-hero - claude.ai/build/
+_design_lab/mockups/motion/particle-head-hero - claude.ai/out/

@@ -8,9 +8,10 @@ Load this full context before taking any action on the site.
 ## Tech Stack
 
 - **Theme:** al-folio (Jekyll) — responsive academic theme
-- **Hosting:** GitHub Pages (branch: main, URL: https://smasoudrezvani.github.io)
-- **Local dev:** Docker (`docker compose up` → http://localhost:8080)
-- **Formatter:** Prettier (`npx prettier . --write`) — must pass before every commit
+- **Hosting:** GitHub Pages (source: `main`; the built site is served from `gh-pages`), https://smasoudrezvani.github.io
+- **Preview:** `_design_lab/tools/build_preview.py`, then `_design_lab/preview.cmd` (laptop) or `preview_phone.cmd`
+  (phone). Docker (`docker compose up`, port 8080) is not on PATH on Masoud's laptop.
+- **Formatter:** Prettier — must pass before every commit (`_design_lab/tools/check_format.py`)
 - **Social icons:** jekyll-socials plugin v0.0.6 — config in `_data/socials.yml`
 
 ---
@@ -50,9 +51,35 @@ Series pages (`nav: false`) live under `/notes/<series-id>/`.
 
 ---
 
+## Look and design (read before any visual change)
+
+Redesigned December 2026. **Read `_design_lab/PLAYBOOK.md` first**: it has the commands. `_design_lab/RESULTS.md`
+records what was tried and why; `_design_lab/prompts/` holds the prompts for making videos.
+
+| Masoud wants                         | Do                                                                   |
+| ------------------------------------ | -------------------------------------------------------------------- |
+| The simple design for a while        | `enabled: false` in `_data/hero.yml` (and `true` to bring it back)   |
+| A different or no header on one page | Change or delete `hero:` in its front matter                         |
+| Other header text or drifting topics | `_data/hero.yml`                                                     |
+| A new home video                     | PLAYBOOK section 4: get a clip, `tools/encode_hero.py`, set `video:` |
+| The look from before the redesign    | PLAYBOOK section 1                                                   |
+
+His preferences: formal, not an "AI-generated" look, something memorable that moves, dark by default with a
+light switch. When he asks for a new look, show options or stills and let him choose before building.
+Work on a branch, preview, and **wait for his OK before pushing or merging**. `_design_lab/` is public on
+GitHub (not on the website): no private material, no other designers' files.
+
+**Publishing:** pull request → wait for Deploy site (build only), Prettier and CodeQL to be green (`main` is
+unprotected, so GitHub will not stop a red merge) → `gh pr merge --merge` → wait for Deploy site and pages
+build → check the live site. Never run Deploy site by hand on a branch: it publishes that branch.
+
+---
+
 ## About Page (`_pages/about.md`)
 
-Redesigned July 2026 to a **minimal featured-projects layout** (chosen by Masoud over prose alternatives). Structure — keep it this way unless he asks otherwise:
+Since December 2026 the video header (`hero: video`) sits above this text; its intro is in `_data/hero.yml`.
+
+The text was redesigned July 2026 to a **minimal featured-projects layout** (chosen by Masoud over prose alternatives). Structure — keep it this way unless he asks otherwise:
 
 1. Subtitle: `ML Engineer | Data Scientist` (no student wording — MSc is completed)
 2. One short intro paragraph (identity, 5+ yrs experience, MSc from UvA, current role at Talk360, past Baly/Snapp with ~200K trips/day and ~$500K/yr numbers)
@@ -245,7 +272,7 @@ Notes created with the help of NotebookLM from podcast-style audio overviews of 
 | `6_care_gnn.md`     | CARE-GNN Reconstruction           | 8          | no img (source image not available)   |
 | `7_algo_trading.md` | Algorithmic Trading System        | 9          | no img (source image not available)   |
 
-**Important:** Project `img:` fields must reference files that actually exist in `assets/img/`. The build uses imagemagick to generate `-800.webp` and `-1400.webp` variants. If the source file is missing, the build produces broken WebP links that fail the `check-links-on-site` CI check. Omit `img:` rather than pointing to a non-existent file.
+**Important:** Project `img:` fields must reference files that actually exist in `assets/img/`. The build uses imagemagick to generate `-480.webp`, `-800.webp` and `-1400.webp` variants (on GitHub; `build_preview.py` makes them locally). If the source file is missing, the build produces broken WebP links that fail the `check-links-on-site` CI check. Omit `img:` rather than pointing to a non-existent file.
 
 Available project preview images in `assets/img/`: `docvqa_preview.png`, `semart_preview.png`, `dashboard_preview.png`, `fraud_preview.png`, `minio_preview.png` (and generic: `1.jpg`–`12.jpg`, `rhino.png`, `prof_pic.jpg`).
 
@@ -253,9 +280,10 @@ Available project preview images in `assets/img/`: `docvqa_preview.png`, `semart
 
 ## Pre-Commit Checklist
 
-1. **Run Prettier** (mandatory — always, no exceptions): `npx prettier . --write`
-2. Build locally: `docker compose up --build`
-3. Check http://localhost:8080 — navigation, pages, dark mode
+1. **Check formatting** (mandatory): `uv run --no-project python _design_lab/tools/check_format.py --fix`
+   (newest Prettier on a copy with Linux line endings, which is what GitHub does)
+2. Build locally: `_design_lab/tools/build_preview.py` (PLAYBOOK section 2)
+3. `_design_lab/tools/check_site.py` — every page and header, desktop and phone, dark and light
 4. Never commit: data files, model weights, `.env`
 
 ### Prettier line-ending side-effect (Windows)
@@ -295,7 +323,7 @@ Note: history shows `main` frequently gets bot commits ("Update Google Scholar c
 ## Automated Steps When Using This Skill
 
 > **IMPORTANT:** After creating or editing ANY post, page, or data file using this skill,
-> you MUST run `npx prettier . --write` before finishing. This is not optional —
+> you MUST run `uv run --no-project python _design_lab/tools/check_format.py --fix` before finishing. This is not optional —
 > the site's CI pipeline enforces Prettier formatting and will reject non-conforming files.
 > Run it unconditionally; it is safe to run on unchanged files (they will be reported as `unchanged`).
 
@@ -306,27 +334,27 @@ Note: history shows `main` frequently gets bot commits ("Update Google Scholar c
 **Publish a new post:**
 
 1. Create `_posts/YYYY-MM-DD-Title.md` with correct frontmatter (series + categories fields).
-2. Run `npx prettier . --write`.
+2. Run the formatting check.
 
 **Add a nav page:**
 
 1. Add `nav: true` + `nav_order: N` + capitalized `title:` to the page's frontmatter.
-2. Run `npx prettier . --write`.
+2. Run the formatting check.
 
 **Add a new project:**
 
 1. Create `_projects/N_slug.md` with `importance: N` and `category: work`.
 2. Only set `img:` if the image file actually exists in `assets/img/` — omit otherwise.
-3. Run `npx prettier . --write`.
+3. Run the formatting check.
 
 **Update the CV:**
 
 1. Edit `assets/json/resume.json` (JSONResume format).
 2. The PDF at `assets/pdf/Masoud_Rezvaninejad_CV.pdf` is auto-regenerated on the next deploy — do not edit it manually.
-3. Run `npx prettier . --write`.
+3. Run the formatting check.
 
 **Change social links:**
-Edit `_data/socials.yml` — changes take effect after rebuild. Run `npx prettier . --write`.
+Edit `_data/socials.yml` — changes take effect after rebuild. Run the formatting check.
 
 **Add a new series:**
-Edit `_data/series.yml` + create `_pages/series-<id>.md`. Run `npx prettier . --write`.
+Edit `_data/series.yml` + create `_pages/series-<id>.md`. Run the formatting check.

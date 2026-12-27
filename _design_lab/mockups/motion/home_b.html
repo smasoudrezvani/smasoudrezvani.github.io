@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home, claude.ai video: Masoud Rezvani</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root {
+  --bg: #12151a; --banner: #171b21; --ink: #e6e8eb; --soft: #a3abb6; --line: #2c323b;
+  --acc: #ffae33; --link: #8ab4ff; --note: #1a1e24; --ok: #4fbf82; --violet: #b7a1ff;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #ffffff; --banner: #fffaf0; --ink: #1f2328; --soft: #59636e; --line: #e5e7eb;
+  --acc: #c96f00; --link: #2563eb; --note: #fffdf7; --ok: #15803d; --violet: #6d4fd0;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.7 "Source Sans 3", system-ui, sans-serif; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; padding: 10px 24px;
+  background: var(--banner); border-bottom: 1px solid var(--line); font-size: 15px; }
+.top b { margin-right: auto; }
+.top a { color: var(--soft); text-decoration: none; }
+.top a:hover { color: var(--ink); }
+.theme { background: none; border: 1px solid var(--line); border-radius: 6px; width: 34px; height: 34px;
+  display: grid; place-items: center; }
+.theme svg { width: 18px; height: 18px; transition: transform 0.5s; }
+.theme:hover svg { transform: rotate(40deg); }
+
+.hero { background: var(--banner); border-bottom: 1px solid var(--line); padding: 40px 24px; }
+.stage { max-width: 1040px; margin: 0 auto; position: relative; }
+.id { display: flex; align-items: center; gap: 20px; }
+.id img { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
+.id h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.15; margin: 0; }
+.id p { margin: 2px 0 0; color: var(--soft); }
+.cap { font-size: 14px; color: var(--soft); margin: 10px 0 0; }
+
+.layout { display: grid; grid-template-columns: 190px minmax(0, 740px); gap: 48px; justify-content: center;
+  padding: 44px 24px 120px; }
+.toc { position: sticky; top: 24px; align-self: start; border-left: 2px solid var(--line); font-size: 14px; }
+.toc a { display: block; color: var(--soft); text-decoration: none; padding: 2px 0 2px 14px; margin-left: -2px;
+  border-left: 2px solid transparent; transition: border-color 0.25s, color 0.25s; }
+.toc a.on { color: var(--ink); border-left-color: var(--acc); }
+h2 { font-size: 27px; line-height: 1.25; margin: 2em 0 0.6em; }
+main section:first-child h2 { margin-top: 0; }
+.note { border: 1px solid var(--line); border-left: 4px solid var(--acc); background: var(--note); padding: 12px 16px; }
+
+/* The experience line is fully drawn without JavaScript; base.js lowers --p while scrolling. */
+.time { list-style: none; padding: 0 0 0 30px; margin: 0; position: relative; }
+.time::before, .time::after { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; }
+.time::before { background: var(--line); }
+.time::after { background: var(--acc); transform-origin: top; transform: scaleY(var(--p, 1)); }
+.time li { position: relative; margin-bottom: 26px; }
+.time li::before { content: ""; position: absolute; left: -30px; top: 7px; width: 14px; height: 14px; z-index: 1;
+  border-radius: 50%; background: var(--bg); border: 2px solid var(--line); transition: 0.3s; }
+.time li.on::before { border-color: var(--acc); background: var(--acc); }
+.when { color: var(--soft); font-size: 14px; margin: 0; }
+summary { cursor: pointer; color: var(--link); font-size: 15px; }
+
+.rows { border-top: 1px solid var(--line); }
+.rows a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 14px 2px; color: var(--ink);
+  text-decoration: none; border-bottom: 1px solid var(--line); transition: padding 0.25s; }
+.rows a:hover { padding-left: 14px; }
+.rows a:hover .arrow { transform: translateX(6px); color: var(--acc); }
+.rows small { display: block; color: var(--soft); font-size: 15px; }
+.arrow { color: var(--soft); transition: transform 0.25s; align-self: center; }
+.peek { position: fixed; z-index: 5; width: 240px; pointer-events: none; border: 1px solid var(--line); border-radius: 6px;
+  background: #fff; opacity: 0; transform: scale(0.92) rotate(-2deg); transition: opacity 0.2s, transform 0.2s; }
+.peek.on { opacity: 1; transform: scale(1) rotate(2deg); }
+
+@media (max-width: 880px) {
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 32px 18px 80px; }
+  .toc { display: none; }
+  .hero { padding: 26px 18px; }
+  .id img { width: 68px; height: 68px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+.hero:has(.headhero) { padding: 0; border: 0; background: none; }
+.headhero { position: relative; height: calc(100vh - 56px); min-height: 580px; max-height: 1000px; overflow: hidden;
+  color: #e8f1f6; background: radial-gradient(52% 72% at 36% 48%, #0a1733 0%, #04060e 72%); }
+.box { --w: min(calc((100vh - 56px) * 4 / 3), 72vw, 1333px); position: absolute; width: var(--w); aspect-ratio: 4 / 3;
+  left: max(0px, calc(50vw - 900px)); top: calc(50% - var(--w) * 3 / 8); }
+.art video { display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: screen; }
+.flow { pointer-events: none; }
+.chip { position: absolute; top: var(--y); left: 47%; translate: -100% 0; pointer-events: auto; white-space: nowrap; opacity: 0;
+  font-size: 13.5px; line-height: 1.5; color: #cdf6f4; text-decoration: none; padding: 2px 12px 3px 10px;
+  border: 1px solid #63e6d84d; border-radius: 999px; background: #040e1ac2; animation: drift 21s linear var(--d) infinite; }
+.chip::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 7px; vertical-align: 1px;
+  border-radius: 50%; background: #63e6d8; box-shadow: 0 0 8px #63e6d8; }
+.chip:hover, .chip:focus-visible { border-color: #63e6d8; color: #fff; opacity: 1 !important; animation-play-state: paused; }
+.paused .chip { animation-play-state: paused; }
+@keyframes drift { 0% { left: 47%; opacity: 0; } 12% { opacity: 1; } 74% { opacity: 0.85; } 100% { left: 19%; opacity: 0; } }
+.say { position: absolute; top: 50%; translate: 0 -50%; width: min(410px, 34vw);
+  right: max(24px, calc(50vw - 690px)); }
+.say .row { display: flex; flex-wrap: wrap; gap: 10px; }
+.say h1 { font-size: clamp(36px, 4.6vw, 58px); line-height: 1.08; margin: 0 0 8px; }
+.hello { margin: 0 0 6px; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; color: #7fe6e0; }
+.role { margin: 0 0 14px; font-size: 21px; color: #8fd0ff; }
+.say .row a { border: 1px solid #8cdceb59; border-radius: 999px; padding: 4px 18px; color: inherit; text-decoration: none; }
+.say .row a:hover { border-color: #63e6d8; }
+.say .row a.go { background: #63e6d8; border-color: transparent; color: #04121a; font-weight: 600; }
+.pause { position: absolute; right: 16px; bottom: 14px; font-size: 13px; padding: 2px 12px; border-radius: 6px;
+  background: none; border: 1px solid #8cdceb40; color: #9fbccc; }
+
+/* Light theme: the same video inverted into ink on paper. */
+[data-theme="light"] .headhero { color: #14202b; background: radial-gradient(52% 72% at 36% 48%, #e7f1fb 0%, #fbfdff 72%); }
+[data-theme="light"] .art video { filter: invert(1) hue-rotate(180deg); mix-blend-mode: multiply; }
+[data-theme="light"] .chip { color: #07444f; background: #ffffffe0; border-color: #0b6e8259; }
+[data-theme="light"] .chip:hover { color: #000; border-color: #0b6e82; }
+[data-theme="light"] .hello { color: #0b6e82; }
+[data-theme="light"] .role { color: #1d5fa8; }
+[data-theme="light"] .say .row a { border-color: #0b6e8259; }
+[data-theme="light"] .say .row a.go { background: #0b6e82; color: #fff; }
+[data-theme="light"] .pause { color: #4a6272; border-color: #0b6e8240; }
+
+@media (max-width: 800px) {
+  .headhero { display: flex; flex-direction: column; height: auto; max-height: none; min-height: 0; padding-bottom: 56px; }
+  .art.box { position: relative; flex: none; top: 0; left: -28%; width: 130%; }
+  .flow.box { position: static; width: auto; aspect-ratio: auto; display: flex; flex-wrap: wrap; gap: 8px; padding: 18px 20px 0; }
+  .chip { position: static; translate: none; opacity: 1; animation: none; }
+  .flow.box { order: 3; }
+  .say { position: static; translate: none; width: auto; padding: 0 20px; margin-top: -12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip { left: var(--x); opacity: 1; }
+}
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("lab-theme")||"dark"}catch(e){}</script>
+<style>.box{top:calc(50% - var(--w) * 3 / 8 + var(--w) * 0.055)}
+@media (min-width:801px){.chip{left:42%;animation-name:drift-b}}
+@keyframes drift-b{0%{left:42%;opacity:0}12%{opacity:1}74%{opacity:.85}100%{left:18%;opacity:0}}
+@media (max-width:800px){.art.box{left:-31%}}</style></head>
+<body>
+<div class="top"><b>Masoud Rezvani</b><a href="index.html">All options</a><a href="https://smasoudrezvani.github.io/notes/">Notes</a><a href="https://smasoudrezvani.github.io/reading-list/">Reading list</a><a href="https://smasoudrezvani.github.io/publications/">Publications</a><a href="https://smasoudrezvani.github.io/projects/">Projects</a><a href="https://smasoudrezvani.github.io/cv/">CV</a><button type="button" class="theme" aria-label="Light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button></div>
+<header class="hero"><div class="headhero">
+<div class="art box"><video muted loop playsinline preload="auto" poster="head/claude_ai/poster.webp"
+aria-label="A head made of glowing particles, turning slowly"><source src="head/claude_ai/head-960.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"' media="(max-width: 800px)"><source src="head/claude_ai/head-960.h264.mp4" type='video/mp4; codecs="avc1.64001f"' media="(max-width: 800px)"><source src="head/claude_ai/head-1440.av1.webm" type='video/webm; codecs="av01.0.08M.10"'><source src="head/claude_ai/head-1440.h264.mp4" type='video/mp4; codecs="avc1.640028"'></video></div>
+<nav class="flow box" aria-label="Topics on this site"><a class="chip" href="https://smasoudrezvani.github.io/projects/8_news_recsys/" style="--y:17%;--x:30%;--d:-0.00s">Learning-to-Rank</a><a class="chip" href="https://smasoudrezvani.github.io/notes/ml-papers/" style="--y:59%;--x:40%;--d:-2.33s">Muon optimizer</a><a class="chip" href="https://smasoudrezvani.github.io/projects/9_llm_triage/" style="--y:31%;--x:44%;--d:-4.67s">LLM fine-tuning</a><a class="chip" href="https://smasoudrezvani.github.io/notes/reinforcement-learning/" style="--y:72%;--x:30%;--d:-7.00s">Reinforcement learning</a><a class="chip" href="https://smasoudrezvani.github.io/cv/" style="--y:45%;--x:25%;--d:-9.33s">Production RAG</a><a class="chip" href="https://smasoudrezvani.github.io/notes/game-theory/" style="--y:24%;--x:46%;--d:-11.67s">Game theory</a><a class="chip" href="https://smasoudrezvani.github.io/notes/ddia/" style="--y:66%;--x:45%;--d:-14.00s">Data systems</a><a class="chip" href="https://doi.org/10.1016/j.eswa.2025.130078" style="--y:38%;--x:34%;--d:-16.33s">Fraud detection</a><a class="chip" href="https://smasoudrezvani.github.io/reading-list/" style="--y:80%;--x:39%;--d:-18.67s">Reading list</a></nav>
+<div class="say"><p class="hello">Hello, I am</p><h1>Masoud Rezvani</h1><p class="role">ML Engineer | Data Scientist</p>
+<p>5+ years in data, about 3 of them deploying and operating production ML systems. MSc in Data Science from the
+University of Amsterdam. Currently AI Engineer Intern at Talk360.</p>
+<div class="row"><a class="go" href="#building">What I'm building</a><a href="https://smasoudrezvani.github.io/cv/">CV</a>
+<a href="https://github.com/smasoudrezvani">GitHub</a></div></div>
+<button type="button" class="pause">Pause motion</button></div></header>
+<div class="layout">
+<nav class="toc"><a href="#building">What I'm building</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#notes">Notes</a></nav>
+<main>
+<section id="building"><h2>What I'm building</h2>
+<p><b><a href="https://github.com/smasoudrezvani/mind-ltr">Learning-to-Rank News Recommender</a></b>: hybrid BM25 + FAISS candidate generation into a LambdaMART ranker with MMR diversity; position-bias correction via IPW (+6% NDCG@10 in a synthetic simulator).</p>
+<p><b><a href="https://github.com/smasoudrezvani/llm-ticket-triage">LLM Support-Ticket Triage</a></b>: Llama-3.2-3B fine-tuned with 4-bit QLoRA for structured-JSON classification (99% eval token accuracy, 0.75% of params trained).</p>
+<p><b>Production RAG at Talk360</b>: hybrid retrieval + cross-encoder reranking, 98% faithfulness, prompt-injection defenses.</p></section>
+<section id="publications"><h2>Publications</h2>
+<p><a href="https://doi.org/10.1016/j.eswa.2025.130078">WDAE-GAN: a hybrid dual autoencoder and generative adversarial framework with wavelet denoising for credit card fraud detection</a>. Expert Systems with Applications.</p>
+<p class="note">MSc thesis: Evaluating the Muon Optimizer, from symbolic recovery in signomial models to high-dimensional LLM adaptation.</p></section>
+<section id="experience"><h2>Experience</h2><ol class="time"><li><p class="when">2026 to now</p><b>AI Engineer Intern, Talk360</b><div>Built a production information-retrieval system: hybrid lexical (BM25) + semantic (ChromaDB) retrieval with cross-encoder reranking; 98% faithfulness on an internal evaluation set, with inline citations and prompt-injection defenses.</div><details><summary>More</summary><ul><li>Built Gemini-based agents with n8n ETL pipelines ingesting Mixpanel usage logs to stream real-time Slack alerts for free-minute abuse, credit-sharing fraud, and low call ratings, cutting incident detection from hours to less than a minute and preventing support ticket surges.</li><li>Built a semantic caching layer to reduce repeat-query API costs; implemented an LLM-as-judge regression pipeline (GPT-4o) for pre-deploy validation.</li></ul></details></li><li><p class="when">2023 to 2025</p><b>Data Scientist, Baly.iq (Rocket Internet)</b><div>Built, tuned, and deployed XGBoost and logistic-regression fraud-detection models scoring ~200K trips/day of live ride-hailing traffic, preventing an estimated $500K/year in fraud losses at a 0.8% false-positive rate without creating user friction.</div><details><summary>More</summary><ul><li>Built and deployed surge-pricing models across 10 major cities, reducing rider wait times by 5% (from 8.5 min to 8.0 min) during peak morning hours in key markets.</li><li>Designed and analyzed switchback A/B tests for localized surge-pricing algorithms, informing the full rollout of dynamic fare multipliers that lifted active driver supply by 12% and increased request fulfillment rate by 7% during peak hours.</li><li>Partnered with engineering to productionize ML models via APIs and batch pipelines (Airflow, Spark) with automated drift monitoring and retraining; operated production monitoring (Grafana, Netdata) on AWS.</li></ul></details></li><li><p class="when">2020 to 2023</p><b>Data Analyst, Snapp! (Rocket Internet)</b><div>Owned dashboards for trips, cancellations, and fraud, serving stakeholders across the organization.</div><details><summary>More</summary><ul><li>Wrote complex SQL queries against large-scale trip and event data to answer ad-hoc business questions on rider behavior, pricing, and fraud.</li><li>Automated recurring reports with Python and scheduled queries, saving the team ~10 hours per week.</li></ul></details></li></ol></section>
+<section id="projects"><h2>Projects</h2><div class="rows"><a href="https://smasoudrezvani.github.io/projects/8_news_recsys/"><span><b>Learning-to-Rank News Recommender</b><small>Hybrid retrieval + LambdaMART ranking on Microsoft MIND with position-bias correction</small></span><span class="arrow">&rarr;</span></a><a href="https://smasoudrezvani.github.io/projects/9_llm_triage/"><span><b>LLM Support-Ticket Triage</b><small>Llama-3.2-3B fine-tuned with 4-bit QLoRA for structured-JSON ticket classification</small></span><span class="arrow">&rarr;</span></a><a href="https://smasoudrezvani.github.io/projects/1_docvqa/" data-img="../../../assets/img/docvqa_preview.png"><span><b>Multimodal DocVQA</b><small>Vision-Language Model for Document Question Answering</small></span><span class="arrow">&rarr;</span></a><a href="https://smasoudrezvani.github.io/projects/2_semart/" data-img="../../../assets/img/semart_preview.png"><span><b>SemArt Digital Heritage</b><small>Investigating texture bias in CNNs using historical art datasets</small></span><span class="arrow">&rarr;</span></a><a href="https://smasoudrezvani.github.io/projects/3_ml_dashboard/" data-img="../../../assets/img/dashboard_preview.png"><span><b>ML Interpretation Dashboard</b><small>Interactive visualization of feature importance using SHAP</small></span><span class="arrow">&rarr;</span></a><a href="https://smasoudrezvani.github.io/projects/4_llm_fraud/" data-img="../../../assets/img/fraud_preview.png"><span><b>LLM Fraud Detection</b><small>Transformer-based fraud detection for Arabic text</small></span><span class="arrow">&rarr;</span></a><a href="https://smasoudrezvani.github.io/projects/5_s3_minio/" data-img="../../../assets/img/minio_preview.png"><span><b>S3-MinIO Starter Kit</b><small>Local S3-compatible storage and AWS EC2 deployment</small></span><span class="arrow">&rarr;</span></a><a href="https://smasoudrezvani.github.io/projects/6_care_gnn/"><span><b>CARE-GNN Reconstruction</b><small>Reproducing NeurIPS 2021 graph-based fraud detection from scratch</small></span><span class="arrow">&rarr;</span></a><a href="https://smasoudrezvani.github.io/projects/7_algo_trading/"><span><b>Algorithmic Trading System</b><small>ML research framework for XAUUSD and forex trading strategies</small></span><span class="arrow">&rarr;</span></a></div></section>
+<section id="notes"><h2>Notes</h2><div class="rows"><a href="https://smasoudrezvani.github.io/notes/reinforcement-learning/"><span><b>Reinforcement Learning</b><small>Sutton &amp; Barto (2018)</small></span><span class="arrow">7 parts &rarr;</span></a><a href="https://smasoudrezvani.github.io/notes/ml-papers/"><span><b>ML Papers</b><small>Standalone deep-dives</small></span><span class="arrow">2 parts &rarr;</span></a><a href="https://smasoudrezvani.github.io/notes/game-theory/"><span><b>Game Theory</b><small>Osborne (2003)</small></span><span class="arrow">6 parts &rarr;</span></a><a href="https://smasoudrezvani.github.io/notes/ddia/"><span><b>Designing Data-Intensive Applications</b><small>Kleppmann &amp; Riccomini (2nd ed.)</small></span><span class="arrow">14 parts &rarr;</span></a></div></section>
+</main>
+</div>
+<script>"use strict";
+const lab = {
+  still: matchMedia("(prefers-reduced-motion: reduce)").matches,
+  css: (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim(),
+};
+
+document.querySelector(".theme").addEventListener("click", () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("lab-theme", root.dataset.theme); } catch (e) {}
+  dispatchEvent(new Event("themechange"));
+});
+
+/* Contents highlight. */
+const tocLinks = [...document.querySelectorAll(".toc a")];
+const sections = tocLinks.map((a) => document.querySelector(a.getAttribute("href")));
+function markToc() {
+  if (!tocLinks.length) return;
+  let current = 0;
+  sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) current = i; });
+  if (innerHeight + scrollY >= document.body.scrollHeight - 4) current = sections.length - 1;
+  tocLinks.forEach((a, i) => a.classList.toggle("on", i === current));
+}
+
+/* Experience line that draws while you scroll. */
+const time = document.querySelector(".time");
+function drawTime() {
+  if (!time) return;
+  const box = time.getBoundingClientRect();
+  const atBottom = innerHeight + scrollY >= document.body.scrollHeight - 4;
+  const p = atBottom || lab.still ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.75 - box.top) / box.height));
+  time.style.setProperty("--p", p);
+  [...time.children].forEach((li) => li.classList.toggle("on", li.offsetTop <= p * box.height + 4));
+}
+addEventListener("scroll", () => { markToc(); drawTime(); }, { passive: true });
+markToc();
+drawTime();
+
+/* Project preview that follows the pointer. */
+if (matchMedia("(hover: hover)").matches) {
+  const peek = document.createElement("img");
+  peek.className = "peek";
+  peek.alt = "";
+  document.body.appendChild(peek);
+  document.querySelectorAll(".rows a[data-img]").forEach((row) => {
+    row.addEventListener("pointerenter", () => { peek.src = row.dataset.img; peek.classList.add("on"); });
+    row.addEventListener("pointerleave", () => peek.classList.remove("on"));
+    row.addEventListener("pointermove", (e) => {
+      peek.style.left = Math.min(e.clientX + 28, innerWidth - 260) + "px";
+      peek.style.top = e.clientY - 90 + "px";
+    });
+  });
+}
+</script>
+<script></script>
+<script>"use strict";
+const hero = document.querySelector(".headhero");
+const video = hero.querySelector("video");
+const pause = hero.querySelector(".pause");
+let paused = lab.still; // reduced motion starts on the still poster
+
+function run() {
+  if (!paused) video.play().catch(() => {});
+  else video.pause();
+}
+function apply() {
+  hero.classList.toggle("paused", paused);
+  pause.textContent = paused ? "Play motion" : "Pause motion";
+  run();
+}
+pause.addEventListener("click", () => { paused = !paused; apply(); });
+apply();
+
+/* Stop decoding while the hero is scrolled out of view. */
+new IntersectionObserver(([entry]) => (entry.isIntersecting ? run() : video.pause())).observe(hero);
+</script>
+</body>
+</html>

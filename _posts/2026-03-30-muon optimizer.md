@@ -1,4 +1,5 @@
 ---
+hero: race
 layout: post
 title: "Optimizers: From Adam to Muon "
 date: 2026-03-30

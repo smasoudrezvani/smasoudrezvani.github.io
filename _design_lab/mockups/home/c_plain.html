@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C Plain: Masoud Rezvani</title>
+
+<style>
+:root { --bg:#151515; --ink:#dedbd4; --soft:#96928a; --line:#32302c; --link:#9cc3ff; --acc:#9cc3ff; }
+[data-theme="light"] { --bg:#fffffc; --ink:#222; --soft:#6a6a66; --line:#e3e1da; --link:#0645ad; --acc:#0645ad; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.top { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; padding: 14px 24px;
+  border-bottom: 1px solid var(--line); font-size: 15px; }
+.top a { color: var(--soft); text-decoration: none; }
+.top a:hover { color: var(--ink); }
+.top button { margin-left: auto; font: inherit; color: var(--ink); background: none;
+  border: 1px solid var(--line); border-radius: 4px; padding: 5px 12px; cursor: pointer; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.chart { display: block; width: 100%; height: auto; }
+.chart text { font: 13px var(--chart-font, system-ui), sans-serif; fill: var(--ink); }
+.chart .axis { fill: var(--soft); font-size: 12px; }
+.chart .grid { stroke: var(--line); }
+.chart .bar { fill: var(--bar); }
+.chart .bar.hi { fill: var(--acc); }
+.chart .ci { stroke: var(--ink); stroke-width: 1.2; }
+.cap { font-size: 14px; color: var(--soft); margin: 6px 0 0; }
+.open { font-size: 0.85em; color: var(--soft); border: 1px solid var(--line);
+  border-radius: 3px; padding: 0 5px; white-space: nowrap; }
+
+body { font: 18px/1.65 Charter, "Iowan Old Style", Georgia, serif; }
+.wrap { max-width: 660px; margin: 0 auto; padding: 44px 22px 90px; }
+.me { display: flex; gap: 20px; align-items: center; }
+.me img { width: 96px; height: 96px; border-radius: 6px; object-fit: cover; }
+h1 { font-size: 30px; margin: 0; }
+h2 { font-size: 20px; margin: 2.2em 0 0.4em; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+ul { padding-left: 20px; } li { margin-bottom: 8px; }
+.d { color: var(--soft); display: inline-block; min-width: 6.4em; }
+</style>
+
+<script>
+const root = document.documentElement;
+function flip() {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("lab-theme", root.dataset.theme); } catch (e) {}
+}
+try { root.dataset.theme = localStorage.getItem("lab-theme") || "dark"; } catch (e) {}
+</script>
+</head>
+<body>
+<div class="top"><a href="index.html">All options</a><a href="#research">Research</a><a href="#writing">Writing</a><a href="#experience">Experience</a><button type="button" onclick="flip()">Light / dark</button></div>
+<div class="wrap">
+<div class="me"><img src="../../../assets/img/prof_pic.jpg" alt="Masoud Rezvani"><div><h1>Masoud Rezvani</h1>ML engineer, Amsterdam</div></div>
+<p>I work on post-training and evaluation. Before that I spent about three years building and running fraud and pricing models on live ride-hailing traffic. MSc in Data Science, University of Amsterdam.</p>
+<div class="links"><a href="https://github.com/smasoudrezvani">GitHub</a><a href="https://scholar.google.com/citations?user=V1flNroAAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/smasoudrezvani">LinkedIn</a><a href="../../../assets/pdf/Masoud_Rezvaninejad_CV.pdf">CV</a></div>
+<h2 id="research">Research and projects</h2>
+<ul>
+<li><a href="https://trl-text2sql-grpo-site.vercel.app/">Teaching a small model to write SQL with reinforcement learning</a>. SFT then GRPO reaches 54.6% execution accuracy on BIRD dev, against 52.8% for SFT alone (one run each). <a href="https://github.com/smasoudrezvani/trl-text2sql-grpo">code</a></li>
+<li><a href="https://doi.org/10.1016/j.eswa.2025.130078">WDAE-GAN for credit-card fraud detection</a>, Expert Systems with Applications.</li>
+<li>Muon against AdamW, MSc thesis. Preprint in preparation.</li>
+<li><a href="https://github.com/smasoudrezvani/mind-ltr">Learning-to-rank news recommender</a> and <a href="https://github.com/smasoudrezvani/llm-ticket-triage">support-ticket triage</a>.</li>
+</ul>
+<h2>Open source</h2><ul><li>vLLM: <a href="https://github.com/vllm-project/vllm/pull/77599">Apply LoRA adapters on the packed qkv projection of Phi-3, Phi-4 and StarCoder</a> <span class="open">open PR</span></li><li>vLLM: <a href="https://github.com/vllm-project/vllm/pull/75850">Fix unreachable structured-output choices that share a prefix</a> <span class="open">open PR</span></li><li>Mistral cookbook: <a href="https://github.com/mistralai/cookbook/pull/454">Text-to-SQL evaluation notebook on BIRD</a> <span class="open">open PR</span></li></ul>
+<h2 id="experience">Experience</h2><ul><li><span class='d'>2026 to now</span> AI Engineer Intern, Talk360. Retrieval system, agents for abuse alerts, LLM-as-judge regression checks.</li><li><span class='d'>2023 to 2025</span> Data Scientist, Baly.iq. Fraud detection and surge pricing in production; switchback A/B tests.</li><li><span class='d'>2020 to 2023</span> Data Analyst, Snapp!. Trip, cancellation and fraud dashboards; SQL on large event data.</li></ul>
+<h2 id="writing">Notes</h2><ul><li><span class='d'>Jun 2026</span> Designing Data-Intensive Applications, 14 parts</li><li><span class='d'>Apr 2026</span> Game theory, 6 parts</li><li><span class='d'>Apr 2026</span> Reinforcement learning, 8 parts</li><li><span class='d'>Mar 2026</span> Paper deep-dives, 2 posts</li></ul>
+</div>
+</body>
+</html>
