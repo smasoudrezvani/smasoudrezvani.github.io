@@ -1,4 +1,5 @@
 ---
+hero: head
 layout: about
 title: About
 permalink: /

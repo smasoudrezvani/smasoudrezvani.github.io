@@ -1,0 +1,527 @@
+/*******************************************************************************
+ * Animated page headers (see _data/hero.yml) and the colours they draw with.
+ ******************************************************************************/
+
+@use "variables" as v;
+
+:root {
+  --bg: var(--global-bg-color);
+  --ink: var(--global-text-color);
+  --soft: var(--global-text-color-light);
+  --line: var(--global-divider-color);
+  --link: var(--global-theme-color);
+  --acc: var(--global-hover-color);
+  --banner: #fffaf0;
+  --violet: #6d4fd0;
+  --ok: #15803d;
+}
+
+html[data-theme="dark"] {
+  --banner: #171b21;
+  --violet: #b7a1ff;
+  --ok: #4fbf82;
+}
+
+/* A page with a header shows its title there, not a second time below. */
+body.has-banner .post-header,
+body.has-banner .header-bar,
+body.has-banner .papers-header,
+body.has-head .post-header {
+  display: none !important;
+}
+
+/* "What I'm building" jumps here; keep the target clear of the fixed navbar. */
+#content {
+  scroll-margin-top: 64px;
+}
+
+/* ---------------------------------------------------------------- home: particle head */
+.headhero {
+  position: relative;
+  height: calc(100vh - 56px);
+  min-height: 580px;
+  max-height: 1000px;
+  overflow: hidden;
+  color: #e8f1f6;
+  background: radial-gradient(52% 72% at 36% 48%, #0a1733 0%, #04060e 72%);
+}
+
+.hh-box {
+  --w: min(calc((100vh - 56px) * 4 / 3), 72vw, 1333px);
+  position: absolute;
+  width: var(--w);
+  aspect-ratio: 4 / 3;
+  left: max(0px, calc(50vw - 900px));
+  top: calc(50% - var(--w) * 0.32);
+}
+
+.hh-art video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: screen;
+}
+
+.hh-flow {
+  pointer-events: none;
+}
+
+.hh-topic {
+  position: absolute;
+  top: var(--y);
+  left: 42%;
+  translate: -100% 0;
+  pointer-events: auto;
+  white-space: nowrap;
+  opacity: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  padding: 2px 12px 3px 10px;
+  border: 1px solid #63e6d84d;
+  border-radius: 999px;
+  background: #040e1ac2;
+  animation: hh-drift 21s linear var(--d) infinite;
+
+  &,
+  &:hover {
+    color: #cdf6f4;
+    text-decoration: none;
+  }
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 7px;
+    vertical-align: 1px;
+    border-radius: 50%;
+    background: #63e6d8;
+    box-shadow: 0 0 8px #63e6d8;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: #63e6d8;
+    opacity: 1 !important;
+    animation-play-state: paused;
+  }
+}
+
+.paused .hh-topic {
+  animation-play-state: paused;
+}
+
+@keyframes hh-drift {
+  0% {
+    left: 42%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 0.85;
+  }
+  100% {
+    left: 18%;
+    opacity: 0;
+  }
+}
+
+.hh-say {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: min(410px, 34vw);
+  right: max(24px, calc(50vw - 690px));
+
+  h1 {
+    font-size: clamp(36px, 4.6vw, 58px);
+    font-weight: 700;
+    line-height: 1.08;
+    margin: 0 0 8px;
+    color: inherit;
+  }
+
+  p {
+    color: inherit;
+  }
+
+  .hh-hello {
+    margin: 0 0 6px;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7fe6e0;
+  }
+
+  .hh-role {
+    margin: 0 0 14px;
+    font-size: 21px;
+    color: #8fd0ff;
+  }
+}
+
+.hh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  a {
+    border: 1px solid #8cdceb59;
+    border-radius: 999px;
+    padding: 4px 18px;
+    color: inherit;
+
+    &:hover {
+      border-color: #63e6d8;
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+
+  a.hh-main {
+    background: #63e6d8;
+    border-color: transparent;
+    color: #04121a;
+    font-weight: 600;
+  }
+}
+
+/* Above the fixed footer. */
+.hh-pause {
+  position: absolute;
+  right: 16px;
+  bottom: 68px;
+  font-size: 13px;
+  padding: 2px 12px;
+  border-radius: 6px;
+  background: none;
+  border: 1px solid #8cdceb40;
+  color: #9fbccc;
+  cursor: pointer;
+}
+
+/* Light theme: the same video inverted into ink on paper. */
+html[data-theme="light"] {
+  .headhero {
+    color: #14202b;
+    background: radial-gradient(52% 72% at 36% 48%, #e7f1fb 0%, #fbfdff 72%);
+  }
+
+  .hh-art video {
+    filter: invert(1) hue-rotate(180deg);
+    mix-blend-mode: multiply;
+  }
+
+  .hh-topic {
+    color: #07444f;
+    /* Keep this solid: the CSS minifier breaks near-white colours with transparency. */
+    background: #fff;
+    border-color: #0b6e8259;
+  }
+
+  .hh-say .hh-hello {
+    color: #0b6e82;
+  }
+
+  .hh-say .hh-role {
+    color: #1d5fa8;
+  }
+
+  .hh-actions a {
+    border-color: #0b6e8259;
+  }
+
+  .hh-actions a.hh-main {
+    background: #0b6e82;
+    color: #fff;
+  }
+
+  .hh-pause {
+    color: #4a6272;
+    border-color: #0b6e8240;
+  }
+}
+
+@media (max-width: 800px) {
+  .headhero {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    max-height: none;
+    min-height: 0;
+    padding-bottom: 56px;
+  }
+
+  .hh-art.hh-box {
+    position: relative;
+    flex: none;
+    top: 0;
+    width: min(130%, 620px);
+    /* Phones crop the empty left side; wider screens keep the head centred. */
+    left: max(-31%, calc(50% - 353px));
+  }
+
+  .hh-say {
+    position: static;
+    translate: none;
+    width: auto;
+    padding: 0 20px;
+    margin-top: -12px;
+  }
+
+  .hh-flow.hh-box {
+    position: static;
+    order: 3;
+    width: auto;
+    aspect-ratio: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 18px 20px 0;
+  }
+
+  .hh-topic {
+    position: static;
+    translate: none;
+    opacity: 1;
+    animation: none;
+  }
+
+  .hh-pause {
+    bottom: 14px;
+  }
+}
+
+/* ---------------------------------------------------------------- inner pages */
+.hero-full {
+  position: relative;
+  height: clamp(430px, 62vh, 560px);
+  overflow: hidden;
+  background: var(--banner);
+  border-bottom: 1px solid var(--line);
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: pan-y;
+  }
+
+  .scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    /* Fades out just past the text column, wherever the screen centres it. */
+    background: linear-gradient(
+      90deg,
+      var(--banner) calc(50% - 260px),
+      color-mix(in srgb, var(--banner) 75%, transparent) calc(50% - 70px),
+      transparent calc(50% + 90px)
+    );
+  }
+
+  .over {
+    position: relative;
+    max-width: v.$max-content-width;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    pointer-events: none;
+
+    > * {
+      max-width: 390px;
+    }
+
+    a,
+    button {
+      pointer-events: auto;
+    }
+
+    h1 {
+      font-size: clamp(30px, 3.8vw, 46px);
+      line-height: 1.12;
+      margin: 0 0 8px;
+    }
+  }
+}
+
+.hero-centred .over {
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 14px;
+
+  h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  > * {
+    max-width: 46em;
+  }
+}
+
+.hero-card {
+  position: relative;
+  margin-top: 2rem;
+
+  &#race {
+    margin: 0 0 2rem;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.25rem;
+  }
+}
+
+.hero-sub,
+.cap {
+  color: var(--soft);
+}
+
+.cap {
+  font-size: 14px;
+  margin: 10px 0 0;
+}
+
+.hero-row,
+.legend,
+.score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.score {
+  gap: 6px 20px;
+  margin: 8px 0 10px;
+
+  i {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    margin-right: 6px;
+  }
+}
+
+.hbtn {
+  color: var(--ink);
+  background: var(--banner);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px 16px;
+  cursor: pointer;
+
+  &:hover,
+  &[aria-pressed="true"] {
+    border-color: var(--acc);
+  }
+}
+
+.legend button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 3px 14px;
+  cursor: pointer;
+
+  i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+}
+
+#map canvas {
+  display: block;
+  width: 100%;
+  height: min(62vh, 560px);
+  touch-action: pan-y;
+}
+
+#race canvas {
+  display: block;
+  width: 100%;
+  max-width: 660px;
+  aspect-ratio: 11 / 8;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: crosshair;
+}
+
+.tip {
+  position: absolute;
+  z-index: 3;
+  transform: translateX(-50%);
+  max-width: 260px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .hero-full {
+    height: 640px;
+
+    .scrim {
+      background: linear-gradient(180deg, var(--banner) 34%, transparent 52%);
+    }
+
+    .over {
+      justify-content: flex-start;
+      padding: 18px 18px 0;
+
+      > * {
+        max-width: none;
+      }
+
+      .cap {
+        font-size: 13px;
+        line-height: 1.5;
+      }
+    }
+  }
+
+  .hero-centred .over {
+    justify-content: flex-end;
+  }
+
+  #map canvas {
+    height: 620px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hh-topic {
+    animation: none;
+    left: var(--x);
+    opacity: 1;
+  }
+}

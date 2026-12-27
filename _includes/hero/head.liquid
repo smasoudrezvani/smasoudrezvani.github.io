@@ -1,0 +1,62 @@
+{% comment %}
+  Home header: the particle-head video, the site's topics drifting out of it, and the name block.
+  The video is rendered from the MakeHuman base mesh (CC0).
+{% endcomment %}
+{% assign hero = site.data.hero %}
+{% assign lanes = '17,59,31,72,45,24,66,38,80' | split: ',' %}
+{% assign rests = '30,38,40,30,25,42,41,34,39' | split: ',' %}
+
+<section class="headhero">
+  <div class="hh-art hh-box">
+    <video
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster="{{ '/assets/video/hero/poster.webp' | relative_url }}"
+      aria-label="A head made of glowing particles, turning slowly"
+    >
+      <source
+        src="{{ '/assets/video/hero/head-960.av1.mp4' | relative_url }}"
+        type='video/mp4; codecs="av01.0.05M.08"'
+        media="(max-width: 800px)"
+      >
+      <source
+        src="{{ '/assets/video/hero/head-960.h264.mp4' | relative_url }}"
+        type='video/mp4; codecs="avc1.64001f"'
+        media="(max-width: 800px)"
+      >
+      <source src="{{ '/assets/video/hero/head-1440.av1.webm' | relative_url }}" type='video/webm; codecs="av01.0.08M.10"'>
+      <source src="{{ '/assets/video/hero/head-1440.h264.mp4' | relative_url }}" type='video/mp4; codecs="avc1.640028"'>
+    </video>
+  </div>
+
+  <nav class="hh-flow hh-box" aria-label="Topics on this site">
+    {% for topic in hero.topics limit: 9 %}
+      <a
+        class="hh-topic"
+        href="{{ topic.url | relative_url }}"
+        style="--y: {{ lanes[forloop.index0] }}%; --x: {{ rests[forloop.index0] }}%; --d: -{{ forloop.index0 | times: 2.33 }}s"
+      >
+        {{- topic.label -}}
+      </a>
+    {% endfor %}
+  </nav>
+
+  <div class="hh-say">
+    <p class="hh-hello">{{ hero.greeting }}</p>
+    <h1>{{ hero.name }}</h1>
+    <p class="hh-role">{{ page.subtitle }}</p>
+    <p>{{ hero.intro }}</p>
+    <div class="hh-actions">
+      <a class="hh-main" href="#content">What I'm building</a>
+      <a href="{{ '/cv/' | relative_url }}">CV</a>
+      <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
+    </div>
+  </div>
+
+  <button type="button" class="hh-pause">Pause motion</button>
+</section>
+
+<script src="{{ '/assets/js/hero/base.js' | relative_url | bust_file_cache }}"></script>
+<script src="{{ '/assets/js/hero/head.js' | relative_url | bust_file_cache }}"></script>
