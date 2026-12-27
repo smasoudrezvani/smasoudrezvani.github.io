@@ -173,6 +173,9 @@ uv run --no-project --with numpy --with opencv-python python particle_head.py re
 
 ## Things that have bitten
 
+- `Unavailable version ... for ruby on ubuntu-NN` in "Setup Ruby": GitHub moved `ubuntu-latest` to a newer
+  Ubuntu. `deploy.yml` and `broken-links-site.yml` are pinned to `ubuntu-24.04` for this reason (December
+  2026). When 24.04 is retired, move the pin and raise `ruby-version` together.
 - The CSS minifier breaks near-white colours that have transparency (`#ffffffe0`). Keep them solid.
 - GitHub checks formatting with the newest Prettier, not the one in `package.json`.
 - A literal `~` in Markdown must be written `\~`, or two of them strike through the text between.
