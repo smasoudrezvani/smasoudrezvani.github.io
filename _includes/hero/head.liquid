@@ -1,10 +1,12 @@
 {% comment %}
-  Home header: the particle-head video, the site's topics drifting out of it, and the name block.
-  The video is rendered from the MakeHuman base mesh (CC0).
+  Video header (`hero: video`): a looping video, the site's topics drifting out of it, and the name block.
+  Which video plays is set by `video:` in _data/hero.yml. The particle head is rendered from the
+  MakeHuman base mesh (CC0).
 {% endcomment %}
 {% assign hero = site.data.hero %}
 {% assign lanes = '17,59,31,72,45,24,66,38,80' | split: ',' %}
 {% assign rests = '30,38,40,30,25,42,41,34,39' | split: ',' %}
+{% assign folder = '/assets/video/' | append: hero.video | append: '/' %}
 
 <section class="headhero">
   <div class="hh-art hh-box">
@@ -13,21 +15,21 @@
       loop
       playsinline
       preload="metadata"
-      poster="{{ '/assets/video/hero/poster.webp' | relative_url }}"
-      aria-label="A head made of glowing particles, turning slowly"
+      poster="{{ folder | append: 'poster.webp' | relative_url }}"
+      aria-label="{{ hero.video_label }}"
     >
       <source
-        src="{{ '/assets/video/hero/head-960.av1.mp4' | relative_url }}"
+        src="{{ folder | append: 'loop-960.av1.mp4' | relative_url }}"
         type='video/mp4; codecs="av01.0.05M.08"'
         media="(max-width: 800px)"
       >
       <source
-        src="{{ '/assets/video/hero/head-960.h264.mp4' | relative_url }}"
+        src="{{ folder | append: 'loop-960.h264.mp4' | relative_url }}"
         type='video/mp4; codecs="avc1.64001f"'
         media="(max-width: 800px)"
       >
-      <source src="{{ '/assets/video/hero/head-1440.av1.webm' | relative_url }}" type='video/webm; codecs="av01.0.08M.10"'>
-      <source src="{{ '/assets/video/hero/head-1440.h264.mp4' | relative_url }}" type='video/mp4; codecs="avc1.640028"'>
+      <source src="{{ folder | append: 'loop-1440.av1.webm' | relative_url }}" type='video/webm; codecs="av01.0.08M.10"'>
+      <source src="{{ folder | append: 'loop-1440.h264.mp4' | relative_url }}" type='video/mp4; codecs="avc1.640028"'>
     </video>
   </div>
 

@@ -9,7 +9,13 @@
   /* No decoding while paused or scrolled out of view. */
   const run = () => {
     if (paused || !onScreen) video.pause();
-    else video.play().catch(() => {});
+    else
+      video.play().catch((error) => {
+        /* A phone in low-power mode refuses autoplay: show the poster and offer "Play motion". */
+        if (error.name !== "NotAllowedError") return;
+        paused = true;
+        apply();
+      });
   };
   const apply = () => {
     hero.classList.toggle("paused", paused);

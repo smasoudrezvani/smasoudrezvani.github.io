@@ -59,7 +59,7 @@ layout: default
     </p>
   </header>
 
-  {% if page.hero == 'race' %}
+  {% if page.hero == 'race' and site.data.hero.enabled != false %}
     {% include hero/scene.liquid %}
   {% endif %}
 

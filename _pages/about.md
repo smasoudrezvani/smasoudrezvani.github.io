@@ -1,5 +1,5 @@
 ---
-hero: head
+hero: video
 layout: about
 title: About
 permalink: /

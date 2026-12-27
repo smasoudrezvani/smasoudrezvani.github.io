@@ -21,11 +21,14 @@
   {% if page.hero == 'race' and page.layout == 'post' %}
     {% assign top_hero = null %}
   {% endif %}
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}{% if top_hero == 'head' %} has-head{% elsif top_hero %} has-banner{% endif %}">
+  {% if site.data.hero.enabled == false %}
+    {% assign top_hero = null %}
+  {% endif %}
+  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}{% if top_hero == 'video' %} has-head{% elsif top_hero %} has-banner{% endif %}">
     <!-- Header -->
     {% include header.liquid %}
 
-    {% if top_hero == 'head' %}
+    {% if top_hero == 'video' %}
       {% include hero/head.liquid %}
     {% elsif top_hero %}
       {% include hero/scene.liquid %}

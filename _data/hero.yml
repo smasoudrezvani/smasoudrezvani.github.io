@@ -1,7 +1,14 @@
 # Text and links shown on the animated page headers. Which header a page gets is set by
 # `hero:` in that page's front matter:
-#   head (home) | map | constellation | name-map | race | flow | terrain | rl | game | ddia | reading
+#   video (full-screen loop with text beside it, used on the home page) | map | constellation | name-map | race | flow | terrain | rl | game | ddia | reading
 # Remove the line to show the page without one.
+
+# One switch for every animated header. false gives the plain page-and-title site; true brings them back.
+enabled: true
+
+# The loop behind `hero: video`: a folder under assets/video/, made by _design_lab/tools/encode_hero.py.
+video: particle-head
+video_label: A head made of glowing particles, turning slowly
 
 name: Masoud Rezvani
 greeting: Hello, I am
@@ -9,7 +16,7 @@ intro: >-
   5+ years in data, about 3 of them deploying and operating production ML systems. MSc in Data Science from the
   University of Amsterdam. Currently AI Engineer Intern at Talk360.
 
-# Topics that drift out of the head on the home page (up to 9).
+# Topics that drift out of the video's subject on the home page (up to 9, or none).
 topics:
   - { label: Learning-to-Rank, url: /projects/8_news_recsys/ }
   - { label: Muon optimizer, url: /notes/ml-papers/ }
