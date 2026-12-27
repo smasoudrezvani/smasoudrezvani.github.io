@@ -87,6 +87,17 @@ git switch main && git pull --rebase
 gh run watch                                                      # "Deploy site", pick it from the list
 ```
 
+### The same in VS Code (Source Control + the GitHub Pull Requests extension)
+
+1. **New work:** click the branch name (bottom left) → `Create new branch from...` → `main`. Before
+   committing, run the formatting check above in the terminal; VS Code does not do it.
+2. **Source Control** (`Ctrl+Shift+G`): stage, commit, **Publish Branch** (later pushes: **Sync Changes**).
+3. **Create Pull Request** (icon at the top of Source Control, or `Ctrl+Shift+P`). Base `main`.
+4. In the pull request tab wait for green checks, then pick **Create Merge Commit** and merge.
+5. Watch [Actions](https://github.com/smasoudrezvani/smasoudrezvani.github.io/actions) until "Deploy site"
+   and "pages-build-deployment" are green.
+6. Click the branch name → `main` → **Sync Changes**.
+
 What runs, and when:
 
 | When | What | If it fails |
