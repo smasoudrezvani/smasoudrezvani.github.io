@@ -1,14 +1,15 @@
 // Has to be in the head tag, otherwise a flicker effect will occur.
 
-// Toggle through light, dark, and system theme settings.
+// Toggle through dark (the default), light, and system theme settings.
 let toggleThemeSetting = () => {
   let themeSetting = determineThemeSetting();
-  if (themeSetting == "system") {
+  localStorage.setItem("theme-chosen", "yes");
+  if (themeSetting == "dark") {
     setThemeSetting("light");
   } else if (themeSetting == "light") {
-    setThemeSetting("dark");
-  } else {
     setThemeSetting("system");
+  } else {
+    setThemeSetting("dark");
   }
 };
 
@@ -266,11 +267,15 @@ let transTheme = () => {
 };
 
 // Determine the expected state of the theme toggle, which can be "dark", "light", or
-// "system". Default is "system".
+// "system". Default is "dark".
 let determineThemeSetting = () => {
   let themeSetting = localStorage.getItem("theme");
+  // "system" used to be saved for every first visit, so it only counts if picked with the toggle.
+  if (themeSetting == "system" && !localStorage.getItem("theme-chosen")) {
+    themeSetting = "dark";
+  }
   if (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") {
-    themeSetting = "system";
+    themeSetting = "dark";
   }
   return themeSetting;
 };
