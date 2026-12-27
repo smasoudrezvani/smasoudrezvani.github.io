@@ -1,0 +1,74 @@
+Particle-head hero — drop-in snippet
+=====================================
+Files to place next to your page (or adjust the paths):
+  particle-head-desktop.mp4   1920x1080 (16:9)  — desktop / tablet landscape
+  particle-head-desktop.webm  same, smaller      — optional but recommended
+  particle-head-mobile.mp4    1080x1080 (1:1)   — phones / portrait
+  particle-head-mobile.webm   same, smaller      — optional but recommended
+  particle-head-poster.jpg    first frame        — shows instantly, fallback
+
+Why two versions: a single 16:9 file on a portrait phone either letterboxes
+tiny or, with object-fit: cover, zooms in and cuts off the particle trails.
+A single square file on desktop wastes the sides. Two crops from the same
+master keep the head framed correctly on both, and the mobile file is
+smaller/faster. Do not ship the 4K master to the web.
+
+----- HTML -----
+
+<section class="hero">
+  <video class="hero-video hero-video--desktop" autoplay muted loop playsinline
+         preload="metadata" poster="particle-head-poster.jpg" aria-hidden="true">
+    <source src="particle-head-desktop.webm" type="video/webm">
+    <source src="particle-head-desktop.mp4" type="video/mp4">
+  </video>
+  <video class="hero-video hero-video--mobile" autoplay muted loop playsinline
+         preload="metadata" poster="particle-head-poster.jpg" aria-hidden="true">
+    <source src="particle-head-mobile.webm" type="video/webm">
+    <source src="particle-head-mobile.mp4" type="video/mp4">
+  </video>
+
+  <div class="hero-content">
+    <!-- Your headline, copy and buttons go here -->
+  </div>
+</section>
+
+----- CSS -----
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  background: #000;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+}
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+.hero-video--mobile { display: none; }
+
+/* Phones / portrait: square crop, head stays large and centred */
+@media (max-width: 768px) {
+  .hero-video--desktop { display: none; }
+  .hero-video--mobile { display: block; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+}
+
+/* Respect users who prefer reduced motion: show the poster instead */
+@media (prefers-reduced-motion: reduce) {
+  .hero-video { display: none; }
+  .hero {
+    background: #000 url("particle-head-poster.jpg") center / cover no-repeat;
+  }
+}

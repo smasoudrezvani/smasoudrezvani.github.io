@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D Ledger: Masoud Rezvani</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#101312; --ink:#e4e8e4; --soft:#96a099; --line:#29302c; --link:#8fd0b0; --acc:#8fd0b0; }
+[data-theme="light"] { --bg:#fbfcfa; --ink:#18201c; --soft:#57635c; --line:#dbe1dc; --link:#14684a; --acc:#14684a; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.top { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; padding: 14px 24px;
+  border-bottom: 1px solid var(--line); font-size: 15px; }
+.top a { color: var(--soft); text-decoration: none; }
+.top a:hover { color: var(--ink); }
+.top button { margin-left: auto; font: inherit; color: var(--ink); background: none;
+  border: 1px solid var(--line); border-radius: 4px; padding: 5px 12px; cursor: pointer; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.chart { display: block; width: 100%; height: auto; }
+.chart text { font: 13px var(--chart-font, system-ui), sans-serif; fill: var(--ink); }
+.chart .axis { fill: var(--soft); font-size: 12px; }
+.chart .grid { stroke: var(--line); }
+.chart .bar { fill: var(--bar); }
+.chart .bar.hi { fill: var(--acc); }
+.chart .ci { stroke: var(--ink); stroke-width: 1.2; }
+.cap { font-size: 14px; color: var(--soft); margin: 6px 0 0; }
+.open { font-size: 0.85em; color: var(--soft); border: 1px solid var(--line);
+  border-radius: 3px; padding: 0 5px; white-space: nowrap; }
+
+body { font: 16px/1.6 "IBM Plex Sans", sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px 90px; }
+.who { margin: 52px 0 0; font: 500 13px "IBM Plex Mono", monospace; color: var(--acc); }
+h1 { font: 600 clamp(32px, 4.6vw, 54px)/1.1 "IBM Plex Sans", sans-serif; letter-spacing: -0.02em; margin: 12px 0 14px; max-width: 16em; }
+.intro { max-width: 38em; color: var(--soft); }
+h2 { font-size: 20px; margin: 52px 0 4px; }
+.why { color: var(--soft); margin: 0 0 8px; font-size: 14px; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th { text-align: left; font: 500 12px "IBM Plex Mono", monospace; color: var(--soft); text-transform: uppercase; }
+th, td { border-bottom: 1px solid var(--line); padding: 14px 16px 14px 0; vertical-align: top; }
+th:nth-child(1) { width: 24%; } th:nth-child(2) { width: 30%; } th:nth-child(4) { width: 14%; }
+td.big { font: 500 19px/1.4 "IBM Plex Mono", monospace; }
+td.big small { display: block; font: 400 14px/1.5 "IBM Plex Sans", sans-serif; color: var(--soft); }
+ul { padding-left: 18px; }
+@media (max-width: 760px) { thead { display: none; } table, tbody, tr, td { display: block; width: 100%; }
+  tr { border-bottom: 1px solid var(--line); padding: 12px 0; } td { border: 0; padding: 3px 0; } }
+</style>
+
+<script>
+const root = document.documentElement;
+function flip() {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("lab-theme", root.dataset.theme); } catch (e) {}
+}
+try { root.dataset.theme = localStorage.getItem("lab-theme") || "dark"; } catch (e) {}
+</script>
+</head>
+<body>
+<div class="top"><a href="index.html">All options</a><a href="#research">Research</a><a href="#writing">Writing</a><a href="#experience">Experience</a><button type="button" onclick="flip()">Light / dark</button></div>
+<div class="wrap">
+<p class="who">Masoud Rezvani &middot; ML engineer &middot; Amsterdam</p>
+<h1>Results, and how each one was measured.</h1>
+<p class="intro">I work on post-training and evaluation. Before that I spent about three years building and running fraud and pricing models on live ride-hailing traffic. MSc in Data Science, University of Amsterdam.</p>
+<div class="links"><a href="https://github.com/smasoudrezvani">GitHub</a><a href="https://scholar.google.com/citations?user=V1flNroAAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/smasoudrezvani">LinkedIn</a><a href="../../../assets/pdf/Masoud_Rezvaninejad_CV.pdf">CV</a></div>
+<h2 id="research">Public work</h2><p class="why">You can open the code or the paper.</p>
+<table><thead><tr><th>Work</th><th>Result</th><th>How it was measured</th><th>Proof</th></tr></thead><tbody><tr><td><b>Text-to-SQL with SFT then GRPO</b></td><td class="big">54.6%<small>execution accuracy; SFT alone 52.8%</small></td><td>BIRD dev, 1,534 questions on unseen databases. McNemar p = 0.008. One training run.</td><td><a href="https://trl-text2sql-grpo-site.vercel.app/">page</a><br><a href="https://github.com/smasoudrezvani/trl-text2sql-grpo">code</a><br><a href="https://huggingface.co/datasets/smasoudrezvani/trl-text2sql-grpo-bird-dev-results">data</a></td></tr><tr><td><b>Learning-to-rank news recommender</b></td><td class="big">0.80<small>NDCG@10; 0.75 on raw clicks</small></td><td>Position-bias correction in a synthetic click simulator, not on real MIND data.</td><td><a href="https://github.com/smasoudrezvani/mind-ltr">code</a></td></tr><tr><td><b>Fraud detection research</b></td><td class="big">Paper<small>WDAE-GAN</small></td><td>Peer-reviewed, Expert Systems with Applications.</td><td><a href="https://doi.org/10.1016/j.eswa.2025.130078">DOI</a></td></tr></tbody></table>
+<h2>From my jobs</h2><p class="why">Company data, so these cannot be checked from here.</p>
+<table><thead><tr><th>Work</th><th>Result</th><th>How it was measured</th><th>Proof</th></tr></thead><tbody><tr><td><b>Fraud detection in production, Baly.iq</b></td><td class="big">~200K<small>trips scored per day</small></td><td>About $500K a year of prevented losses (estimate) at a 0.8% false-positive rate.</td><td>not public</td></tr><tr><td><b>Surge pricing, Baly.iq</b></td><td class="big">+12%<small>active driver supply at peak hours</small></td><td>Switchback A/B test. Request fulfilment rose 7%.</td><td>not public</td></tr><tr><td><b>Retrieval system, Talk360</b></td><td class="big">98%<small>faithfulness</small></td><td>Internal evaluation set.</td><td>not public</td></tr></tbody></table>
+<h2>Open source</h2><ul><li>vLLM: <a href="https://github.com/vllm-project/vllm/pull/77599">Apply LoRA adapters on the packed qkv projection of Phi-3, Phi-4 and StarCoder</a> <span class="open">open PR</span></li><li>vLLM: <a href="https://github.com/vllm-project/vllm/pull/75850">Fix unreachable structured-output choices that share a prefix</a> <span class="open">open PR</span></li><li>Mistral cookbook: <a href="https://github.com/mistralai/cookbook/pull/454">Text-to-SQL evaluation notebook on BIRD</a> <span class="open">open PR</span></li></ul>
+<h2 id="experience">Experience</h2><ul><li>2026 to now: AI Engineer Intern, Talk360</li><li>2023 to 2025: Data Scientist, Baly.iq</li><li>2020 to 2023: Data Analyst, Snapp!</li></ul>
+<h2 id="writing">Notes</h2><ul><li>Designing Data-Intensive Applications, 14 parts</li><li>Game theory, 6 parts</li><li>Reinforcement learning, 8 parts</li><li>Paper deep-dives, 2 posts</li></ul>
+</div>
+</body>
+</html>
