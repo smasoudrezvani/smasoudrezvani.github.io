@@ -1,4 +1,5 @@
 ---
+hero: reading
 layout: page
 permalink: /reading-list/
 title: Reading List

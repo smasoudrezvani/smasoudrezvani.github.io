@@ -1,4 +1,5 @@
 ---
+hero: flow
 layout: page
 permalink: /notes/ml-papers/
 title: "ML Papers"

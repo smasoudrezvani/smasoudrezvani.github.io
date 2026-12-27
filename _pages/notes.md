@@ -1,4 +1,5 @@
 ---
+hero: constellation
 layout: page
 permalink: /notes/
 title: Book/Paper Notes

@@ -1,4 +1,5 @@
 ---
+hero: rl
 layout: page
 permalink: /notes/reinforcement-learning/
 title: "Reinforcement Learning"

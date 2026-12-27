@@ -1,4 +1,5 @@
 ---
+hero: ddia
 layout: page
 permalink: /notes/ddia/
 title: "Designing Data-Intensive Applications"
