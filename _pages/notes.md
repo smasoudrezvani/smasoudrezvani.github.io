@@ -1,5 +1,5 @@
 ---
-hero: constellation
+hero: blog
 layout: page
 permalink: /notes/
 title: Blog

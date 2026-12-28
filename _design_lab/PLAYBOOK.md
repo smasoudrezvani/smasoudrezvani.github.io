@@ -36,8 +36,10 @@ Set it back to `true` whenever you want the headers again. Nothing else changes.
 | `hero:` | Looks like |
 | --- | --- |
 | `video` | Full-screen loop with name, buttons and drifting topics (home) |
-| `map` | Draggable work map (Projects) |
-| `constellation` | Rotating map of everything (Notes) |
+| `map` | Draggable work map (not used now) |
+| `constellation` | Rotating map of everything (not used now) |
+| `blog` | A book whose pages release each series' terms (Blog) |
+| `projects` | One working panel per project (Projects) |
 | `name-map` | Dots spelling the name that turn into a map (not used yet) |
 | `terrain` | 3-D loss surface (Publications) |
 | `flow` | Flow field with two optimisers (ML Papers) |

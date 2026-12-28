@@ -203,30 +203,24 @@ def interactions(browser: Browser, base: str, report: Report) -> None:
         "'Selected work' scrolls to the text", 30 <= top <= 100, round(top)
     )
 
-    for path, canvas in [("/projects/", "#map canvas"), ("/notes/", "#orbit canvas")]:
+    # Blog: the series names under the book; Projects: one panel per project.
+    for path, spot in [("/notes/", (0.62, 0.9)), ("/projects/", (0.62, 0.25))]:
         page = open_page(path, "reduce")
-        dot = find_dot(page, canvas)
-        report.check(f"{path}: hovering a dot names it", dot is not None)
-        if dot is None:
-            continue
-        before, url = pixels(page, canvas), page.url
-        page.mouse.down()
-        page.mouse.move(dot[0] + 140, dot[1] + 70, steps=12)
-        page.mouse.up()
-        page.wait_for_timeout(700)
-        report.check(
-            f"{path}: dragging moves it and stays on the page",
-            page.url == url and before != pixels(page, canvas),
-        )
-        page = open_page(path, "reduce")
-        dot = find_dot(page, canvas)
-        if dot:
-            page.mouse.down()
-            page.mouse.up()
-            page.wait_for_timeout(1500)
-            report.check(
-                f"{path}: clicking a dot opens its page", page.url != url, page.url
-            )
+        box = page.locator("#scene canvas").bounding_box()
+        found = False
+        for dx in range(0, 320, 40):
+            for dy in range(-30, 40, 8):
+                page.mouse.click(
+                    box["x"] + box["width"] * spot[0] + dx,
+                    box["y"] + box["height"] * spot[1] + dy,
+                )
+                page.wait_for_timeout(120)
+                if not page.url.endswith(path):
+                    found = True
+                    break
+            if found:
+                break
+        report.check(f"{path}: clicking the header opens a page", found, page.url)
 
     for path, stage, spot in [
         ("/notes/ml-papers/", ".hero-full", (0.68, 0.55)),

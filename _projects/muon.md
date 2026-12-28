@@ -1,5 +1,7 @@
 ---
 layout: page
+short_title: Muon optimizer
+tags_line: MSc thesis, Muon vs AdamW
 title: The Muon optimizer
 description: MSc thesis on when Muon beats AdamW and why, with a preprint in preparation
 importance: 2

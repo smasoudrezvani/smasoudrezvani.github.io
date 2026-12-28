@@ -82,7 +82,10 @@
     </div>
   </section>
   {% capture scripts %}fx,optim,{{ kind }}{% endcapture %}
-{% elsif kind == 'rl' or kind == 'game' or kind == 'ddia' or kind == 'reading' %}
+{% elsif kind == 'rl' or kind == 'game' or kind == 'ddia' or kind == 'reading' or kind == 'blog' or kind == 'projects' %}
+  {% if kind == 'blog' or kind == 'projects' %}
+    {% include hero/page-data.liquid %}
+  {% endif %}
   {% if kind == 'reading' %}
     {% include hero/data.liquid %}
   {% endif %}

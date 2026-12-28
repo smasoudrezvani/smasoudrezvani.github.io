@@ -1,6 +1,6 @@
 # Text and links shown on the animated page headers. Which header a page gets is set by
 # `hero:` in that page's front matter:
-#   video (full-screen loop with text beside it, used on the home page) | map | constellation | name-map | race | flow | terrain | rl | game | ddia | reading
+#   video (full-screen loop with text beside it, used on the home page) | map | constellation | name-map | race | flow | terrain | rl | game | ddia | reading | blog | projects
 # Remove the line to show the page without one.
 
 # One switch for every animated header. false gives the plain page-and-title site; true brings them back.
@@ -30,6 +30,21 @@ topics:
   - { label: LLM agents, url: /cv/ }
   - { label: Open source, url: "https://github.com/smasoudrezvani" }
 
+# The Blog header: one page turn per series, releasing these terms. Keep them to what the posts cover.
+blog:
+  - series: reinforcement-learning
+    short: RL
+    words: [Bellman equations, Multi-armed bandits, Policy gradient, "PPO, GRPO, DPO", Function approximation]
+  - series: ml-papers
+    short: ML papers
+    words: [Muon optimizer, Causal inference, Impact evaluation]
+  - series: game-theory
+    short: Game theory
+    words: [Nash equilibrium, Mixed strategies, Extensive games, Bayesian games, Bargaining]
+  - series: ddia
+    short: Data systems
+    words: [Replication, Sharding, Transactions, Consensus, Stream processing]
+
 # Publication dots in the work maps.
 research:
   - label: WDAE-GAN, Expert Systems with Applications
@@ -39,6 +54,8 @@ research:
 
 # One line under each background, telling the visitor what they are looking at.
 captions:
+  blog: Each page is one series of posts. Click a term or a series name to open it.
+  projects: One panel per project; click to open it. The optimizer paths are a sketch, not a result.
   map: Drag any dot. Hover to see what it is, click to open it.
   constellation: "Drag to turn it. Hover a dot to read it, click to open. Orange: projects. Blue: blog. Violet: reading list. Green: research."
   name-map: Move through the dots. In the map, hover to read and click to open.

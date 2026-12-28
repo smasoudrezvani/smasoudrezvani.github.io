@@ -1,5 +1,7 @@
 ---
 layout: page
+short_title: Text-to-SQL
+tags_line: SFT, GRPO, execution reward
 title: RL fine-tuning for text-to-SQL
 description: LoRA SFT, then GRPO on Ministral 3 3B, tested on databases never seen in training
 importance: 1

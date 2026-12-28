@@ -1,0 +1,20 @@
+{% comment %} What the Blog and Projects headers draw. Words and labels are set in _data/hero.yml. {% endcomment %}
+<script type="application/json" id="hero-data">
+  {% if kind == 'blog' %}
+    {"blog":[
+      {%- for item in site.data.hero.blog -%}
+        {%- assign series = site.data.series | where: 'id', item.series | first -%}
+        {%- unless forloop.first -%},{%- endunless -%}
+        {"short":{{ item.short | jsonify }},"url":{{ series.url | relative_url | jsonify }},"words":{{ item.words | jsonify }}}
+      {%- endfor -%}
+    ]}
+  {% else %}
+    {"projects":[
+      {%- assign listed = site.projects | sort: 'importance' -%}
+      {%- for project in listed -%}
+        {%- unless forloop.first -%},{%- endunless -%}
+        {"slug":{{ project.slug | jsonify }},"short":{{ project.short_title | default: project.title | jsonify }},"tags":{{ project.tags_line | jsonify }},"url":{{ project.url | relative_url | jsonify }}}
+      {%- endfor -%}
+    ]}
+  {% endif %}
+</script>
