@@ -44,7 +44,8 @@ Set it back to `true` whenever you want the headers again. Nothing else changes.
 | `terrain` | 3-D loss surface (Publications) |
 | `flow` | Flow field with two optimisers (ML Papers) |
 | `race` | Optimiser race; on a post it sits under the title (Muon post) |
-| `rl`, `game`, `ddia`, `reading` | Value iteration, replicator dynamics, replication, paper dots |
+| `rl`, `game`, `ddia` | Value iteration, replicator dynamics, replication |
+| `reading` | Read papers come off a year timeline with the note highlighted (Paper Trail) |
 
 **Text and topics** on the headers: edit `_data/hero.yml`.
 

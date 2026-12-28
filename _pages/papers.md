@@ -2,9 +2,10 @@
 hero: reading
 layout: page
 permalink: /reading-list/
-title: Reading List
-description: ML/AI papers I have read, am reading, or plan to read, with summaries in my own words.
-nav: false
+title: Paper Trail
+description: Academic papers I have read, am reading or plan to read, with notes in my own words.
+nav: true
+nav_order: 4
 _styles: >-
   .post-header { display: none !important; }
   .papers-header { padding-top: 0.5rem; padding-bottom: 1rem; }
@@ -34,7 +35,7 @@ _styles: >-
 
 <div class="post">
   <div class="papers-header">
-    <h1>Reading List</h1>
+    <h1>Paper Trail</h1>
   </div>
 
   <!-- Status filters -->

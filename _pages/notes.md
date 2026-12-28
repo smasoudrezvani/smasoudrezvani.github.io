@@ -17,8 +17,8 @@ _styles: >-
   <div class="header-bar">
     <h1>Blog</h1>
     <p>
-      Posts on the books and courses I have read. The papers I have read or plan to read are in the
-      <a href="{{ '/reading-list/' | relative_url }}">reading list</a>.
+      Posts on the books and courses I have read. The papers I have read or plan to read are on
+      <a href="{{ '/reading-list/' | relative_url }}">Paper Trail</a>.
     </p>
   </div>
 

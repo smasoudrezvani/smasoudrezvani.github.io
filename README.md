@@ -17,7 +17,7 @@ Live at https://smasoudrezvani.github.io.
 | Email, LinkedIn, GitHub, Scholar links   | `_data/socials.yml`                                                    |
 | News items                               | `_news/*.md`                                                           |
 | Blog posts                               | `_posts/YYYY-MM-DD-Title.md`                                           |
-| Reading list                             | `_data/papers.yml` (`status: to-read / in-progress / done`, `summary`) |
+| Paper Trail (reading list)               | `_data/papers.yml` (`status: to-read / in-progress / done`, `summary`) |
 | Look and animations                      | `_design_lab/PLAYBOOK.md`                                              |
 
 ## How to update

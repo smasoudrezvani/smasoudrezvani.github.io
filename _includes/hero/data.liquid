@@ -61,7 +61,7 @@
 {%- capture papers -%}
   {%- for paper in site.data.papers -%}
     {%- unless forloop.first -%},{%- endunless -%}
-    {"title":{{ paper.title | jsonify }},"category":{{ paper.category | default: 'Other' | jsonify }}}
+    {"row":{{ forloop.index }},"title":{{ paper.title | jsonify }},"authors":{{ paper.authors | jsonify }},"category":{{ paper.category | default: 'Other' | jsonify }},"year":{{ paper.year | jsonify }},"status":{{ paper.status | jsonify }},"why":{{ paper.why | jsonify }}}
   {%- endfor -%}
 {%- endcapture -%}
 

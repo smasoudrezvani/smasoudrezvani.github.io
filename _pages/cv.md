@@ -3,7 +3,7 @@ layout: cv
 permalink: /cv/
 title: CV
 nav: true
-nav_order: 4
+nav_order: 5
 cv_downloads:
   - label: ML Engineer CV (PDF)
     file: /assets/pdf/Masoud_Rezvani_ML_Engineer_CV.pdf

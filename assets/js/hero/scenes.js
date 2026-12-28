@@ -280,59 +280,6 @@
     },
   };
 
-  /* Reading list: every paper in the list, grouped by its category. */
-  const reading = {
-    init(view) {
-      const PAPERS = lab.data().papers;
-      const groups = [...new Set(PAPERS.map((p) => p.category))].sort(
-        (a, b) => PAPERS.filter((p) => p.category === b).length - PAPERS.filter((p) => p.category === a).length
-      );
-      const cols = view.small ? 3 : 4;
-      const left = view.small ? 0 : view.w / 2 - 40; /* right of the title */
-      const top = view.small ? view.h * 0.5 : view.h * 0.08;
-      const gw = (view.w - left) / cols;
-      const gh = (view.h - top) / Math.ceil(groups.length / cols);
-      const seed = fx.random(3);
-      this.heads = groups.map((name, i) => ({ name, x: left + gw * ((i % cols) + 0.5), y: top + gh * (Math.floor(i / cols) + 0.5) }));
-      this.stars = PAPERS.map((p) => {
-        const head = this.heads.find((h) => h.name === p.category);
-        const a = seed() * Math.PI * 2;
-        const d = Math.sqrt(seed()) * Math.min(gw, gh) * 0.42;
-        return { label: p.title, head, x: head.x + Math.cos(a) * d, y: head.y + Math.sin(a) * d, phase: seed() * 6.3 };
-      });
-    },
-    frame(ctx, view, t) {
-      const c = view.c;
-      let over = null;
-      const at = this.stars.map((s) => {
-        const x = s.x + Math.cos(t * 0.0006 + s.phase) * 5;
-        const y = s.y + Math.sin(t * 0.0008 + s.phase) * 5;
-        if (Math.hypot(view.mx - x, view.my - y) < 11) over = { label: s.label, x, y };
-        return [s, x, y];
-      });
-      at.forEach(([s, x, y]) => {
-        ctx.strokeStyle = c.violet;
-        ctx.globalAlpha = 0.18;
-        ctx.beginPath();
-        ctx.moveTo(x, y);
-        ctx.lineTo(s.head.x, s.head.y);
-        ctx.stroke();
-        ctx.globalAlpha = 0.65 + 0.35 * Math.sin(t * 0.002 + s.phase);
-        ctx.fillStyle = c.violet;
-        ctx.beginPath();
-        ctx.arc(x, y, 3.6, 0, Math.PI * 2);
-        ctx.fill();
-      });
-      ctx.globalAlpha = 1;
-      ctx.textAlign = "center";
-      ctx.font = '600 14px "Source Sans 3", sans-serif';
-      ctx.fillStyle = c.ink;
-      this.heads.forEach((h) => ctx.fillText(h.name, h.x, h.y + 4));
-      fx.tip(tip, over, over && over.x, over && over.y, view.w);
-    },
-    click() {},
-  };
-
   /* Text drawn small enough to fit a given width. */
   const label = (ctx, text, x, y, width, size, weight = 600) => {
     ctx.font = `${weight} ${size}px "Source Sans 3", sans-serif`;
@@ -560,6 +507,209 @@
     click(view) {
       const hit = this.boxes.find((b) => view.mx > b.x && view.mx < b.x + b.w && view.my > b.y && view.my < b.y + b.h);
       if (hit) lab.go(hit.url);
+    },
+  };
+
+  /* Paper Trail: each read paper comes off a timeline, has its note highlighted and files itself back. */
+  const LIFE = 9000; /* milliseconds on screen for one paper */
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const smooth = (u) => u * u * (3 - 2 * u);
+  const wrap = (ctx, text, width) =>
+    text.split(" ").reduce(
+      (lines, word) => {
+        const tried = `${lines[lines.length - 1]} ${word}`.trim();
+        if (ctx.measureText(tried).width > width) lines.push(word);
+        else lines[lines.length - 1] = tried;
+        return lines;
+      },
+      [""]
+    );
+  const reading = {
+    init(view) {
+      /* Papers with a note that I have read or am reading, newest first. */
+      this.list = lab
+        .data()
+        .papers.filter((p) => p.status !== "to-read" && p.why)
+        .sort((a, b) => (b.year || 0) - (a.year || 0) || a.row - b.row);
+      const key = (p) => p.year || "n.d.";
+      /* As text, four-digit years sort oldest first and "n.d." comes after them. */
+      const years = [...new Set(this.list.map(key))].sort();
+      const left = view.small ? 12 : view.w / 2 + 40;
+      const right = view.small ? view.w - 12 : Math.min(view.w - 16, left + 620);
+      const tall = view.small ? 64 : 84;
+      const top = view.small ? view.h * 0.42 : 20;
+      const w = Math.min(380, right - left);
+      this.small = view.small;
+      this.axis = view.h - 26;
+      this.ends = [left, right];
+      /* The space the sheet may use; the sheet itself is as tall as its text. */
+      this.box = { x: view.small ? (view.w - w) / 2 : left, y: top, w, h: this.axis - tall - 18 - top };
+      this.sheet = this.box;
+      this.step = (right - left) / years.length;
+      this.years = years.map((name, i) => ({ name: String(name), x: left + this.step * (i + 0.5) }));
+      const most = Math.max(...years.map((y) => this.list.filter((p) => key(p) === y).length));
+      const high = Math.min(7, tall / most - 2);
+      const stacked = {};
+      this.marks = this.list.map((p) => {
+        const n = (stacked[key(p)] = (stacked[key(p)] || 0) + 1);
+        const x = left + this.step * (years.indexOf(key(p)) + 0.5);
+        return { x, y: this.axis - 6 - n * (high + 2) + high / 2, w: Math.min(18, this.step - 3), h: high };
+      });
+      this.show(0);
+    },
+    show(i) {
+      const p = this.list[i];
+      this.i = i;
+      this.age = lab.still ? LIFE / 2 : 0;
+      this.state = p.status === "done" ? "Read" : "In progress";
+      const where = `${this.state}, ${i + 1} of ${this.list.length}`;
+      canvas.setAttribute("aria-label", `${where}: ${p.title}, ${p.year || "no year"}. ${p.why}`);
+    },
+    under(view) {
+      return this.marks.findIndex((m) => Math.abs(view.mx - m.x) <= m.w / 2 + 1 && Math.abs(view.my - m.y) <= m.h / 2 + 1);
+    },
+    over(view) {
+      const s = this.sheet;
+      return view.mx > s.x && view.mx < s.x + s.w && view.my > s.y && view.my < s.y + s.h;
+    },
+    /* Line breaks and full height of the current paper's sheet. */
+    measure(ctx) {
+      const p = this.list[this.i];
+      const pad = this.small ? 16 : 24;
+      const title = this.small ? 17 : 23;
+      const note = this.small ? 14 : 18;
+      const width = this.box.w - 2 * pad;
+      ctx.font = `700 ${title}px "Source Sans 3", sans-serif`;
+      const head = wrap(ctx, p.title, width);
+      ctx.font = `600 ${note}px "Source Sans 3", sans-serif`;
+      const why = wrap(ctx, p.why, width);
+      const h = 2 * pad + 36 + head.length * (title + 6) + 46 + why.length * (note + 7);
+      return { p, pad, title, note, width, head, why, w: this.box.w, h };
+    },
+    page(ctx, c, doc) {
+      const { p, pad, title, note, width, w, h } = doc;
+      const fold = 22;
+      ctx.lineWidth = 1;
+      /* The pile of papers underneath. */
+      ctx.fillStyle = c.banner;
+      ctx.strokeStyle = c.line;
+      [12, 6].forEach((d) => {
+        ctx.fillRect(d, d, w, h);
+        ctx.strokeRect(d, d, w, h);
+      });
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(w, 0);
+      ctx.lineTo(w, h - fold);
+      ctx.lineTo(w - fold, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = c.soft;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(w, h - fold);
+      ctx.lineTo(w - fold, h - fold);
+      ctx.lineTo(w - fold, h);
+      ctx.stroke();
+      ctx.textAlign = "left";
+      ctx.fillStyle = c.soft;
+      label(ctx, `${p.category} · ${p.year || "n.d."}`, pad, pad + 10, w / 2, 13);
+      ctx.textAlign = "right";
+      ctx.fillStyle = c.acc;
+      label(ctx, this.state, w - pad, pad + 10, w / 2, 13);
+      ctx.textAlign = "left";
+      let y = pad + 26 + title;
+      ctx.fillStyle = c.ink;
+      ctx.font = `700 ${title}px "Source Sans 3", sans-serif`;
+      doc.head.forEach((line) => {
+        ctx.fillText(line, pad, y);
+        y += title + 6;
+      });
+      ctx.fillStyle = c.soft;
+      label(ctx, p.authors, pad, y - 4, width, 13, 400);
+      ctx.fillStyle = c.acc;
+      label(ctx, "Why it matters", pad, y + 24, width, 13);
+      y += 30 + note + 6;
+      ctx.font = `600 ${note}px "Source Sans 3", sans-serif`;
+      doc.why.forEach((line, n) => {
+        ctx.fillStyle = c.acc;
+        ctx.globalAlpha = 0.3;
+        ctx.fillRect(pad - 3, y - note, (ctx.measureText(line).width + 6) * clamp((this.age - 700 - n * 420) / 480), note + 6);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = c.ink;
+        ctx.fillText(line, pad, y);
+        y += note + 7;
+      });
+    },
+    frame(ctx, view, t) {
+      const c = view.c;
+      const passed = Math.min(50, Math.max(0, t - (this.last || 0)));
+      this.last = t;
+      /* Resting the pointer on the page holds it open. */
+      this.age = this.over(view) ? LIFE / 2 : this.age + passed;
+      if (this.age >= LIFE) this.show((this.i + 1) % this.list.length);
+      ctx.textAlign = "center";
+      ctx.fillStyle = c.soft;
+      this.years.forEach((y) => label(ctx, y.name, y.x, this.axis + 16, this.step - 3, 12, 400));
+      ctx.strokeStyle = c.line;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(this.ends[0], this.axis);
+      ctx.lineTo(this.ends[1], this.axis);
+      ctx.stroke();
+      const now = this.marks[this.i];
+      const doc = this.measure(ctx);
+      /* A long note in a short window shrinks the sheet rather than overflowing it. */
+      const k = Math.min(1, this.box.h / doc.h);
+      const s = {
+        x: this.box.x + (this.box.w * (1 - k)) / 2,
+        y: this.box.y + (this.box.h - doc.h * k) / 2,
+        w: this.box.w * k,
+        h: doc.h * k,
+      };
+      this.sheet = s;
+      const out = smooth(clamp(this.age / 600)) - smooth(clamp((this.age - LIFE + 600) / 600));
+      /* Where the sheet is on its way between the mark and its place. */
+      const at = { x: now.x + (s.x + s.w / 2 - now.x) * out, y: now.y + (s.y + s.h / 2 - now.y) * out };
+      const size = k * (0.04 + 0.96 * out);
+      /* The thread from the sheet to its mark, drawn behind the marks. */
+      ctx.globalAlpha = 0.45 * out;
+      ctx.strokeStyle = c.violet;
+      ctx.beginPath();
+      ctx.moveTo(now.x, now.y);
+      ctx.quadraticCurveTo(now.x, at.y + (doc.h * size) / 2 + 4, at.x, at.y + (doc.h * size) / 2);
+      ctx.stroke();
+      ctx.fillStyle = c.violet;
+      this.marks.forEach((m, i) => {
+        ctx.globalAlpha = i === this.i ? 1 : 0.55;
+        ctx.fillRect(m.x - m.w / 2, m.y - m.h / 2, m.w, m.h);
+      });
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = c.ink;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(now.x - now.w / 2 - 2, now.y - now.h / 2 - 2, now.w + 4, now.h + 4);
+      ctx.save();
+      ctx.translate(at.x, at.y);
+      ctx.scale(size, size);
+      ctx.translate(-doc.w / 2, -doc.h / 2);
+      this.page(ctx, c, doc);
+      ctx.restore();
+      const hit = this.under(view);
+      fx.tip(tip, hit >= 0 && { label: this.list[hit].title }, view.mx, view.my - 66, view.w);
+    },
+    click(view) {
+      const hit = this.under(view);
+      if (hit >= 0) this.show(hit);
+      else if (this.over(view)) this.open();
+    },
+    /* Open this paper's full note in the table below. */
+    open() {
+      document.querySelectorAll('[data-filter-status="all"], [data-filter-cat="all"]').forEach((b) => b.click());
+      const row = this.list[this.i].row;
+      const button = document.querySelector(`[data-target="detail-${row}"]`);
+      if (document.getElementById(`detail-${row}`).classList.contains("hidden")) button.click();
+      button.closest("tr").scrollIntoView({ block: "center" });
     },
   };
 

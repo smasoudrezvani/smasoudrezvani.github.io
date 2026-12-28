@@ -65,4 +65,4 @@ captions:
   rl: "Value iteration, running live: orange spreads out from the green goal and the dot follows it. Click a cell to add or remove a wall."
   game: "Replicator dynamics of rock-paper-scissors: populations circle the mixed equilibrium. Click inside the triangle to add one."
   ddia: "A sketch of replication: writes reach the leader, then the followers. Click the leader to take it down and watch another take over."
-  reading: One dot per paper, grouped by category. Hover a dot to see its title.
+  reading: Newest first. Click the page for my full note, or a mark on the timeline for another paper.

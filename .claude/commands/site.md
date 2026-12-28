@@ -23,7 +23,7 @@ Load this full context before taking any action on the site.
 | `_config.yml`                        | Global Jekyll config (url, baseurl, plugins)                              |
 | `_data/socials.yml`                  | Social media links (CV, email, LinkedIn, Scholar, GitHub)                 |
 | `_data/series.yml`                   | Series metadata (id, title, subtitle, description, icon, url)             |
-| `_data/papers.yml`                   | ML/AI reading list — 68 papers with category, status, why, summary        |
+| `_data/papers.yml`                   | Paper Trail: 68 papers with category, status, why, summary                |
 | `_pages/`                            | All static pages (about, notes, publications, projects, cv, series pages) |
 | `_posts/`                            | All blog posts — filename format `YYYY-MM-DD-Title.md`                    |
 | `_includes/`                         | Liquid partials (header.liquid, footer.liquid, etc.)                      |
@@ -36,15 +36,17 @@ Load this full context before taking any action on the site.
 
 ## Navigation Bar
 
-| Title    | File                     | nav_order            |
-| -------- | ------------------------ | -------------------- |
-| Home     | `_pages/about.md`        | (home, permalink: /) |
-| Research | `_pages/publications.md` | 1                    |
-| Projects | `_pages/projects.md`     | 2                    |
-| Blog     | `_pages/notes.md`        | 3                    |
-| CV       | `_pages/cv.md`           | 4                    |
+| Title       | File                     | nav_order            |
+| ----------- | ------------------------ | -------------------- |
+| Home        | `_pages/about.md`        | (home, permalink: /) |
+| Research    | `_pages/publications.md` | 1                    |
+| Projects    | `_pages/projects.md`     | 2                    |
+| Blog        | `_pages/notes.md`        | 3                    |
+| Paper Trail | `_pages/papers.md`       | 4                    |
+| CV          | `_pages/cv.md`           | 5                    |
 
-The reading list (`_pages/papers.md`) is not in the navbar: the Blog page links to it.
+Paper Trail is the reading list (URL stays `/reading-list/`). Masoud wants it in the menu: it shows that
+he reads academic papers. Never take it, or another tab, out of the menu without asking him.
 Series pages (`nav: false`) live under `/notes/<series-id>/`.
 
 ---
@@ -91,12 +93,13 @@ build → check the live site. Never run Deploy site by hand on a branch: it pub
 Masoud's rule: **every page has its own animation, with words from that page's content.** Never reuse the same
 graph on two pages. Offer something unusual, not a particle field with generic labels.
 
-| Page     | `hero:`    | What it shows                                     | Words and data                                 |
-| -------- | ---------- | ------------------------------------------------- | ---------------------------------------------- |
-| Home     | `video`    | Particle head with drifting topics                | `topics` in `_data/hero.yml` (up to 9)         |
-| Blog     | `blog`     | A book; each page turn releases one series' terms | `blog` in `_data/hero.yml`                     |
-| Projects | `projects` | One working panel per project                     | `short_title`, `tags_line` in each `_projects` |
-| Research | `terrain`  | Loss surface with Muon and AdamW                  | `captions` in `_data/hero.yml`                 |
+| Page        | `hero:`    | What it shows                                     | Words and data                                   |
+| ----------- | ---------- | ------------------------------------------------- | ------------------------------------------------ |
+| Home        | `video`    | Particle head with drifting topics                | `topics` in `_data/hero.yml` (up to 9)           |
+| Blog        | `blog`     | A book; each page turn releases one series' terms | `blog` in `_data/hero.yml`                       |
+| Projects    | `projects` | One working panel per project                     | `short_title`, `tags_line` in each `_projects`   |
+| Research    | `terrain`  | Loss surface with Muon and AdamW                  | `captions` in `_data/hero.yml`                   |
+| Paper Trail | `reading`  | Sheets come off a year timeline, note highlighted | `title`, `why`, `year`, `status` in `papers.yml` |
 
 - Drawn headers live in `assets/js/hero/scenes.js`; `_includes/hero/scene.liquid` and `page-data.liquid` feed
   them. A new one needs: a scene object, its name in both `scene.liquid` and the `current` list, a caption.
