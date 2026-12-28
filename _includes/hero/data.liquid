@@ -8,7 +8,7 @@
 {%- capture nodes -%}
   {"id":"me","label":{{ site.data.hero.name | jsonify }},"g":"me","level":0,"r":14,"url":""},
   {"id":"projects","label":"Projects","g":"projects","level":1,"r":12,"url":{{ '/projects/' | relative_url | jsonify }}},
-  {"id":"notes","label":"Notes","g":"notes","level":1,"r":12,"url":{{ '/notes/' | relative_url | jsonify }}},
+  {"id":"notes","label":"Blog","g":"notes","level":1,"r":12,"url":{{ '/notes/' | relative_url | jsonify }}},
   {"id":"reading","label":"Reading list","g":"reading","level":1,"r":12,"url":{{ '/reading-list/' | relative_url | jsonify }}},
   {"id":"research","label":"Research","g":"research","level":1,"r":12,"url":{{ '/publications/' | relative_url | jsonify }}}
   {%- for project in projects -%}

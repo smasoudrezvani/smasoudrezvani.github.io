@@ -2,8 +2,8 @@
 hero: constellation
 layout: page
 permalink: /notes/
-title: Notes
-description: Structured reading notes organized by book and topic series.
+title: Blog
+description: Posts on the books and courses I have read, grouped into series.
 nav: true
 nav_order: 3
 _styles: >-
@@ -15,9 +15,9 @@ _styles: >-
 <div class="post">
 
   <div class="header-bar">
-    <h1>Notes</h1>
+    <h1>Blog</h1>
     <p>
-      Reading notes by book and topic. The papers I have read or plan to read are in the
+      Posts on the books and courses I have read. The papers I have read or plan to read are in the
       <a href="{{ '/reading-list/' | relative_url }}">reading list</a>.
     </p>
   </div>
