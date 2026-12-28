@@ -41,10 +41,10 @@ Load this full context before taking any action on the site.
 | Home     | `_pages/about.md`        | (home, permalink: /) |
 | Research | `_pages/publications.md` | 1                    |
 | Projects | `_pages/projects.md`     | 2                    |
-| Notes    | `_pages/notes.md`        | 3                    |
+| Blog     | `_pages/notes.md`        | 3                    |
 | CV       | `_pages/cv.md`           | 4                    |
 
-The reading list (`_pages/papers.md`) is not in the navbar: the Notes page and a home header topic link to it.
+The reading list (`_pages/papers.md`) is not in the navbar: the Blog page links to it.
 Series pages (`nav: false`) live under `/notes/<series-id>/`.
 
 ---
@@ -80,8 +80,8 @@ browser tab title.
 
 Identity, used everywhere: "ML Engineer working on LLM post-training and evaluation".
 
-Structure: intro paragraph (same words as the header intro), status line, "Selected work" (one bullet per
-project page, then open source and the paper), then news, latest posts and selected publications.
+Structure: the intro lives only in the header (`_data/hero.yml`); then "Selected work", which also holds the
+news (open source, projects, paper), then latest posts and selected publications.
 
 Rules for every line:
 
