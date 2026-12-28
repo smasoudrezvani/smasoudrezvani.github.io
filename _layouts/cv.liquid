@@ -35,6 +35,20 @@ layout: default
     {% if page.description %}
       <p class="post-description">{{ page.description }}</p>
     {% endif %}
+    {% if page.cv_downloads %}
+      <p>
+        {% for download in page.cv_downloads %}
+          <a
+            class="btn btn-sm btn-outline-primary mr-2 mb-2"
+            href="{{ download.file | relative_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fa-solid fa-file-pdf"></i>&nbsp; {{ download.label }}
+          </a>
+        {% endfor %}
+      </p>
+    {% endif %}
   </header>
 
   <article>

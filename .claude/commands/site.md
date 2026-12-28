@@ -18,35 +18,33 @@ Load this full context before taking any action on the site.
 
 ## Key Files & Directories
 
-| Path                                    | Purpose                                                                   |
-| --------------------------------------- | ------------------------------------------------------------------------- |
-| `_config.yml`                           | Global Jekyll config (url, baseurl, plugins)                              |
-| `_data/socials.yml`                     | Social media links (CV, email, LinkedIn, Scholar, GitHub)                 |
-| `_data/series.yml`                      | Series metadata (id, title, subtitle, description, icon, url)             |
-| `_data/papers.yml`                      | ML/AI reading list — 66 papers with category, status, why, summary        |
-| `_pages/`                               | All static pages (about, notes, publications, projects, cv, series pages) |
-| `_posts/`                               | All blog posts — filename format `YYYY-MM-DD-Title.md`                    |
-| `_includes/`                            | Liquid partials (header.liquid, footer.liquid, etc.)                      |
-| `assets/json/resume.json`               | CV data in JSONResume format — source of truth for the CV page            |
-| `assets/pdf/Masoud_Rezvaninejad_CV.pdf` | CV PDF — auto-generated on every deploy by the GitHub Actions workflow    |
-| `bin/update_scholar_citations.py`       | Fetches Google Scholar citation counts; requires `pyyaml` and `scholarly` |
-| `requirements.txt`                      | Python deps: `nbconvert pyyaml rendercv[full] scholarly`                  |
+| Path                                 | Purpose                                                                   |
+| ------------------------------------ | ------------------------------------------------------------------------- |
+| `_config.yml`                        | Global Jekyll config (url, baseurl, plugins)                              |
+| `_data/socials.yml`                  | Social media links (CV, email, LinkedIn, Scholar, GitHub)                 |
+| `_data/series.yml`                   | Series metadata (id, title, subtitle, description, icon, url)             |
+| `_data/papers.yml`                   | ML/AI reading list — 68 papers with category, status, why, summary        |
+| `_pages/`                            | All static pages (about, notes, publications, projects, cv, series pages) |
+| `_posts/`                            | All blog posts — filename format `YYYY-MM-DD-Title.md`                    |
+| `_includes/`                         | Liquid partials (header.liquid, footer.liquid, etc.)                      |
+| `assets/json/resume.json`            | CV data in JSONResume format — source of truth for the CV page            |
+| `assets/pdf/Masoud_Rezvani_*_CV.pdf` | The two CV downloads, ML Engineer and Research: plain files, no phone     |
+| `bin/update_scholar_citations.py`    | Fetches Google Scholar citation counts; requires `pyyaml` and `scholarly` |
+| `requirements.txt`                   | Python deps: `nbconvert pyyaml rendercv[full] scholarly`                  |
 
 ---
 
 ## Navigation Bar
 
-Current nav items (all title-cased, `nav: true` in frontmatter):
+| Title    | File                     | nav_order            |
+| -------- | ------------------------ | -------------------- |
+| Home     | `_pages/about.md`        | (home, permalink: /) |
+| Research | `_pages/publications.md` | 1                    |
+| Projects | `_pages/projects.md`     | 2                    |
+| Notes    | `_pages/notes.md`        | 3                    |
+| CV       | `_pages/cv.md`           | 4                    |
 
-| Title            | File                     | nav_order            |
-| ---------------- | ------------------------ | -------------------- |
-| About            | `_pages/about.md`        | (home, permalink: /) |
-| Book/Paper Notes | `_pages/notes.md`        | 1                    |
-| Reading List     | `_pages/papers.md`       | 2                    |
-| Publications     | `_pages/publications.md` | 3                    |
-| Projects         | `_pages/projects.md`     | 4                    |
-| CV               | `_pages/cv.md`           | 5                    |
-
+The reading list (`_pages/papers.md`) is not in the navbar: the Notes page and a home header topic link to it.
 Series pages (`nav: false`) live under `/notes/<series-id>/`.
 
 ---
@@ -75,27 +73,35 @@ build → check the live site. Never run Deploy site by hand on a branch: it pub
 
 ---
 
-## About Page (`_pages/about.md`)
+## Home Page (`_pages/about.md`)
 
-Since December 2026 the video header (`hero: video`) sits above this text; its intro is in `_data/hero.yml`.
+The video header sits above the text; its intro and status line are in `_data/hero.yml`. `seo_title` sets the
+browser tab title.
 
-The text was redesigned July 2026 to a **minimal featured-projects layout** (chosen by Masoud over prose alternatives). Structure — keep it this way unless he asks otherwise:
+Identity, used everywhere: "ML Engineer working on LLM post-training and evaluation".
 
-1. Subtitle: `ML Engineer | Data Scientist` (no student wording — MSc is completed)
-2. One short intro paragraph (identity, 5+ yrs experience, MSc from UvA, current role at Talk360, past Baly/Snapp with ~200K trips/day and ~$500K/yr numbers)
-3. A **"What I'm building:"** bullet list of 3 flagship items: Learning-to-Rank News Recommender ([mind-ltr](https://github.com/smasoudrezvani/mind-ltr)), LLM Support-Ticket Triage ([llm-ticket-triage](https://github.com/smasoudrezvani/llm-ticket-triage)), Production RAG at Talk360
-4. One closing line for the ESWA publication (WDAE-GAN)
+Structure: intro paragraph (same words as the header intro), status line, "Selected work" (one bullet per
+project page, then open source and the paper), then news, latest posts and selected publications.
 
-No "Technical stack" line — deliberately removed; skills live on the CV page only.
+Rules for every line:
 
-**Tilde/strikethrough trap:** literal `~` (meaning "approximately") must be escaped as `\~` in markdown content. Two unescaped `~` in one paragraph get paired by Prettier ≥3.9 into `~~...~~` (GFM strikethrough), silently striking through the text between them. This bit the About page once already (`~200K ... ~$500K` → struck-through).
+- Only facts in Masoud's CVs and project repos, and check the repo before claiming something is built.
+- No em dashes. Short, plain sentences.
+- trl-text2sql-grpo: never "TRL contributor"; the +1.8 points always says "single run"; no leaderboard
+  comparisons.
+- mind-ltr: NDCG@10 0.745 to 0.802 always says "controlled synthetic experiment". Retrieval, ranking on real
+  MIND data and serving are not built (December 2026).
+- vLLM: only the status GitHub shows on the day you publish. Both pull requests were open on 2026-12-28.
+
+**Tilde/strikethrough trap:** literal `~` (meaning "approximately") must be escaped as `\~` in markdown content.
+Two unescaped `~` in one paragraph get paired by Prettier ≥3.9 into `~~...~~` (GFM strikethrough).
 
 ---
 
 ## Social Links (`_data/socials.yml`)
 
 ```yaml
-cv_pdf: /assets/pdf/Masoud_Rezvaninejad_CV.pdf
+cv_pdf: /assets/pdf/Masoud_Rezvani_ML_Engineer_CV.pdf
 email: s.masoudrezvani@gmail.com
 linkedin_username: smasoudrezvani
 scholar_userid: V1flNroAAAAJ
@@ -109,32 +115,15 @@ use `custom_social: { logo: <url>, title: <name>, url: <link> }`.
 
 ## CV Page
 
-The CV page (`_pages/cv.md`) uses `cv_format: jsonresume` and reads from `assets/json/resume.json`.
+A short experience page. `_pages/cv.md` reads `assets/json/resume.json` (JSONResume) and lists the download
+buttons in `cv_downloads`, which `_layouts/cv.liquid` renders.
 
-### resume.json structure (JSONResume schema)
+- Work: Talk360, "AI Engineer", 2026-04 to 2026-11 (the text says it was an internship); Snapp!, "Data
+  Scientist", 2020-09 to 2025-11, one role with the Baly work as bullets.
+- Education: UvA MSc, Tehran MBA, Amirkabir BSc. No certificates, skills or projects on this page.
 
-Top-level keys currently used: `basics`, `education`, `work`, `publications`, `projects`, `skills`, `certificates`, `languages`, `interests`.
-
-**Work entries (in order):** (rebased July 2026 on the "CV - Engineer based" / "CV - Science based" resumes)
-
-1. Talk360 — AI Engineer Intern (2026-04 → Present)
-2. Baly.iq (Rocket Internet) — Data Scientist (2023-02 → 2025-11)
-3. Snapp! (Rocket Internet) — Data Analyst (2020-09 → 2023-02)
-
-**Certifications:** 7 entries (Udemy AI Engineer, ByteByteGo ML System Design, Stanford CME295, Stanford CS336, Arvancloud DevOps, Coursera Algorithms, Udemy R stats).
-
-**Projects in resume.json:** Learning-to-Rank News Recommender (mind-ltr), LLM Support-Ticket Triage (llm-ticket-triage), DocVQA, SemArt, ML Interpretation Dashboard, Algorithmic Trading System, LLM Arabic Fraud Detection, CARE-GNN Reconstruction.
-
-### Dynamic PDF generation
-
-`assets/pdf/Masoud_Rezvaninejad_CV.pdf` is **auto-generated on every deploy** — do NOT manually edit this PDF. The mechanism lives in `.github/workflows/deploy.yml` as a "Generate CV PDF" step between the CSS purge and the deploy:
-
-1. Installs Playwright + Chromium
-2. Serves `_site` locally on port 4000
-3. Playwright renders `http://localhost:4000/cv/` and saves the PDF directly to `_site/assets/pdf/`
-4. Deploy action pushes `_site` to GitHub Pages (including the fresh PDF)
-
-No commit-back loop: the PDF is written to the built `_site` output, not back to the source branch.
+The two PDFs in `assets/pdf/` are made by hand from the general CVs and are not regenerated on deploy. Remove
+the phone number first: the repository is public.
 
 ---
 
@@ -260,21 +249,17 @@ Notes created with the help of NotebookLM from podcast-style audio overviews of 
 
 ## Existing Projects (`_projects/`)
 
-| File                | Title                             | importance | Notes                                 |
-| ------------------- | --------------------------------- | ---------- | ------------------------------------- |
-| `8_news_recsys.md`  | Learning-to-Rank News Recommender | 1          | no img; github: mind-ltr              |
-| `9_llm_triage.md`   | LLM Support-Ticket Triage         | 2          | no img; github: llm-ticket-triage     |
-| `1_docvqa.md`       | Multimodal DocVQA                 | 3          | img: assets/img/docvqa_preview.png    |
-| `2_semart.md`       | SemArt Digital Heritage           | 4          | img: assets/img/semart_preview.png    |
-| `3_ml_dashboard.md` | ML Interpretation Dashboard       | 5          | img: assets/img/dashboard_preview.png |
-| `4_llm_fraud.md`    | LLM Fraud Detection               | 6          | img: assets/img/fraud_preview.png     |
-| `5_s3_minio.md`     | S3-MinIO Starter Kit              | 7          | img: assets/img/minio_preview.png     |
-| `6_care_gnn.md`     | CARE-GNN Reconstruction           | 8          | no img (source image not available)   |
-| `7_algo_trading.md` | Algorithmic Trading System        | 9          | no img (source image not available)   |
+| File               | Title                             | importance |
+| ------------------ | --------------------------------- | ---------- |
+| `text2sql-grpo.md` | RL fine-tuning for text-to-SQL    | 1          |
+| `muon.md`          | The Muon optimizer                | 2          |
+| `mind-ltr.md`      | Learning-to-rank news recommender | 3          |
+| `ticket-triage.md` | LLM support-ticket triage         | 4          |
 
-**Important:** Project `img:` fields must reference files that actually exist in `assets/img/`. The build uses imagemagick to generate `-480.webp`, `-800.webp` and `-1400.webp` variants (on GitHub; `build_preview.py` makes them locally). If the source file is missing, the build produces broken WebP links that fail the `check-links-on-site` CI check. Omit `img:` rather than pointing to a non-existent file.
+Each page has the same parts: The question, What I did, Result, What did not work, Links.
 
-Available project preview images in `assets/img/`: `docvqa_preview.png`, `semart_preview.png`, `dashboard_preview.png`, `fraud_preview.png`, `minio_preview.png` (and generic: `1.jpg`–`12.jpg`, `rhino.png`, `prof_pic.jpg`).
+**Important:** project `img:` fields must point to files that exist in `assets/img/`, or the broken-link check
+fails. None of the four pages has an image.
 
 ---
 
@@ -350,7 +335,7 @@ Note: history shows `main` frequently gets bot commits ("Update Google Scholar c
 **Update the CV:**
 
 1. Edit `assets/json/resume.json` (JSONResume format).
-2. The PDF at `assets/pdf/Masoud_Rezvaninejad_CV.pdf` is auto-regenerated on the next deploy — do not edit it manually.
+2. Replace the PDFs in `assets/pdf/` by hand if a CV changed (no phone number).
 3. Run the formatting check.
 
 **Change social links:**

@@ -3,7 +3,7 @@ hero: rl
 layout: page
 permalink: /notes/reinforcement-learning/
 title: "Reinforcement Learning"
-description: "Notes based on Sutton & Barto (2018) — Reinforcement Learning: An Introduction"
+description: "Notes based on Sutton & Barto (2018), Reinforcement Learning: An Introduction"
 nav: false
 ---
 

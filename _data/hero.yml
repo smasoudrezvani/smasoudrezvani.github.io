@@ -13,19 +13,22 @@ video_label: A head made of glowing particles, turning slowly
 name: Masoud Rezvani
 greeting: Hello, I am
 intro: >-
-  5+ years in data, about 3 of them deploying and operating production ML systems. MSc in Data Science from the
-  University of Amsterdam. Currently AI Engineer Intern at Talk360.
+  I am Masoud Rezvani, an ML engineer with 5+ years in data. For about 3 of them I ran production ML at Snapp! and
+  Baly: fraud models scoring about 200,000 trips a day and surge pricing in 10 cities. Now I work on LLM
+  post-training. I trained a 3B model with supervised fine-tuning and GRPO for text-to-SQL, and I report every
+  result with paired tests. MSc in Data Science, University of Amsterdam, with a thesis on the Muon optimizer.
+status: Based in Amsterdam. Open to ML Engineer, Research Engineer and Applied Scientist roles.
 
 # Topics that drift out of the video's subject on the home page (up to 9, or none).
 topics:
-  - { label: Learning-to-Rank, url: /projects/8_news_recsys/ }
-  - { label: Muon optimizer, url: /notes/ml-papers/ }
-  - { label: LLM fine-tuning, url: /projects/9_llm_triage/ }
-  - { label: Reinforcement learning, url: /notes/reinforcement-learning/ }
-  - { label: Production RAG, url: /cv/ }
-  - { label: Game theory, url: /notes/game-theory/ }
-  - { label: Data systems, url: /notes/ddia/ }
+  - { label: LLM post-training (GRPO), url: /projects/text2sql-grpo/ }
+  - { label: Text-to-SQL, url: /projects/text2sql-grpo/ }
+  - { label: Muon optimizer, url: /projects/muon/ }
+  - { label: Model evaluation, url: "/projects/text2sql-grpo/#results" }
+  - { label: Learning to rank, url: /projects/mind-ltr/ }
   - { label: Fraud detection, url: "https://doi.org/10.1016/j.eswa.2025.130078" }
+  - { label: Production ML, url: /cv/ }
+  - { label: RL notes, url: /notes/reinforcement-learning/ }
   - { label: Reading list, url: /reading-list/ }
 
 # Publication dots in the work maps.
@@ -38,7 +41,7 @@ research:
 # One line under each background, telling the visitor what they are looking at.
 captions:
   map: Drag any dot. Hover to see what it is, click to open it.
-  constellation: "Drag to turn it. Hover a dot to read it, click to open. Orange: projects. Blue: notes. Violet: reading list. Green: publications."
+  constellation: "Drag to turn it. Hover a dot to read it, click to open. Orange: projects. Blue: notes. Violet: reading list. Green: research."
   name-map: Move through the dots. In the map, hover to read and click to open.
   race: "Muon (orange) against AdamW (blue) on a two-weight toy, not a benchmark: the weights form a 1×2 matrix, where Muon's step is the normalised momentum. Click anywhere to drop both there."
   flow: "Each stream is a starting point sliding downhill. Click to drop Muon and AdamW there. A two-weight toy, not a benchmark."
