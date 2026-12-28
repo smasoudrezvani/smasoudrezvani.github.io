@@ -23,9 +23,9 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/projects/";
           },
-        },{id: "nav-notes",
-          title: "Notes",
-          description: "Structured reading notes organized by book and topic series.",
+        },{id: "nav-blog",
+          title: "Blog",
+          description: "Posts on the books and courses I have read, grouped into series.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/notes/";
