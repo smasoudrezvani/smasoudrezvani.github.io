@@ -73,6 +73,44 @@ build → check the live site. Never run Deploy site by hand on a branch: it pub
 
 ---
 
+## A round of updates (how December 2026 was done)
+
+1. Read Masoud's list page by page. For facts, use his records, not the old page text: `/cv_assistance` for
+   job titles and bullets, `/career-strategy` for header keywords and positioning.
+2. Check anything public live on the day: `gh pr view` for pull requests and issues, the repo for "is it built".
+3. Branch from an updated `main`, edit, then `check_format.py`, `build_preview.py`, `check_site.py`.
+4. Look at screenshots yourself (desktop and phone) before saying it works.
+5. Tell him what changed and what to check, and ask before merging. A yes covers that change only.
+6. Publish (below), then open the live pages in a browser. The live scripts are minified, so check what they
+   draw, not their source. Ask him to reload with Ctrl+F5.
+
+---
+
+## Headers, one per page
+
+Masoud's rule: **every page has its own animation, with words from that page's content.** Never reuse the same
+graph on two pages. Offer something unusual, not a particle field with generic labels.
+
+| Page     | `hero:`    | What it shows                                     | Words and data                                 |
+| -------- | ---------- | ------------------------------------------------- | ---------------------------------------------- |
+| Home     | `video`    | Particle head with drifting topics                | `topics` in `_data/hero.yml` (up to 9)         |
+| Blog     | `blog`     | A book; each page turn releases one series' terms | `blog` in `_data/hero.yml`                     |
+| Projects | `projects` | One working panel per project                     | `short_title`, `tags_line` in each `_projects` |
+| Research | `terrain`  | Loss surface with Muon and AdamW                  | `captions` in `_data/hero.yml`                 |
+
+- Drawn headers live in `assets/js/hero/scenes.js`; `_includes/hero/scene.liquid` and `page-data.liquid` feed
+  them. A new one needs: a scene object, its name in both `scene.liquid` and the `current` list, a caption.
+- A new series, project or post topic means updating its header words or panel too. A new project needs a
+  panel drawing in `scenes.js` under its file name.
+- Show only real figures. Do not animate a number through values that never happened.
+- Home topics follow his career plan: LLM post-training, inference and serving (vLLM), RL with GRPO, reward
+  design, evaluation, Muon, text-to-SQL, agents, open source.
+- For a video instead, write a claude.ai prompt in `_design_lab/prompts/` (04 is the template; 05 is Blog,
+  06 is Projects). Ask for no text in the video: the site draws the words. The video header only works on the
+  home page today, so a second one needs per-page video and text in `_includes/hero/head.liquid`.
+
+---
+
 ## Home Page (`_pages/about.md`)
 
 The video header sits above the text; its intro and status line are in `_data/hero.yml`. `seo_title` sets the
@@ -81,7 +119,9 @@ browser tab title.
 Identity, used everywhere: "ML Engineer working on LLM post-training and evaluation".
 
 Structure: the intro lives only in the header (`_data/hero.yml`); then "Selected work", which also holds the
-news (open source, projects, paper), then latest posts and selected publications.
+news (open source with issue and pull request links, projects, paper), then latest posts and selected
+publications. He dislikes repeated text. The intro says he was a data scientist and ML engineer for 5+ years
+and now wants to work on LLMs, without listing projects.
 
 Rules for every line:
 
@@ -118,8 +158,10 @@ use `custom_social: { logo: <url>, title: <name>, url: <link> }`.
 A short experience page. `_pages/cv.md` reads `assets/json/resume.json` (JSONResume) and lists the download
 buttons in `cv_downloads`, which `_layouts/cv.liquid` renders.
 
-- Work: Talk360, "AI Engineer", 2026-04 to 2026-11 (the text says it was an internship); Snapp!, "Data
-  Scientist", 2020-09 to 2025-11, one role with the Baly work as bullets.
+- Work: Talk360, "ML/AI Engineer", 2026-04 to 2026-11: the retrieval system (keep "during my internship") and
+  the LangGraph support agents with memory. Snapp!, "Data Scientist / ML Engineer", 2020-09 to 2025-11, three
+  bullets only: the projects listed in brackets, CI/CD (deployment was manual, so never "automated"), and
+  mentoring one junior.
 - Education: UvA MSc, Tehran MBA, Amirkabir BSc. No certificates, skills or projects on this page.
 
 The two PDFs in `assets/pdf/` are made by hand from the general CVs and are not regenerated on deploy. Remove
