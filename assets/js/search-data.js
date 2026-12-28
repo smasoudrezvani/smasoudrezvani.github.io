@@ -404,13 +404,6 @@ ninja.data = [{
           window.open("/assets/pdf/Masoud_Rezvani_ML_Engineer_CV.pdf", "_blank");
         },
       },{
-        id: 'social-email',
-        title: 'email',
-        section: 'Socials',
-        handler: () => {
-          window.open("mailto:%73.%6D%61%73%6F%75%64%72%65%7A%76%61%6E%69@%67%6D%61%69%6C.%63%6F%6D", "_blank");
-        },
-      },{
         id: 'social-linkedin',
         title: 'LinkedIn',
         section: 'Socials',
