@@ -142,7 +142,7 @@ Two unescaped `~` in one paragraph get paired by Prettier ≥3.9 into `~~...~~` 
 
 ```yaml
 cv_pdf: /assets/pdf/Masoud_Rezvani_ML_Engineer_CV.pdf
-email: s.masoudrezvani@gmail.com
+# no email key: a mailto link gets collected by spam bots; the CV page spells the address out
 linkedin_username: smasoudrezvani
 scholar_userid: V1flNroAAAAJ
 github_username: smasoudrezvani
