@@ -5,7 +5,7 @@
   journal: Journal of Machine Learning Research
   year: 2003
   link: https://jmlr.org/papers/volume3/tmp/bengio03a.pdf
-  why: Foundation of neural language modelin
+  why: Foundation of neural language modeling
   summary: instead of using n-gram, in order to predict the next word (based on probabilities),
     they convert each sentence into a semantic vector --> show similarity --> understand
     language patterns

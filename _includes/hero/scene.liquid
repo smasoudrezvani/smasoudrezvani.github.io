@@ -95,6 +95,23 @@
     <div class="over">
       <h1>{{ page.title }}</h1>
       <p class="hero-sub">{{ page.description }}</p>
+      {% if kind == 'reading' %}
+        {% comment %} Distinct titles: a paper with two entries counts once. {% endcomment %}
+        {% assign done = site.data.papers | where: 'status', 'done' | map: 'title' | uniq %}
+        {% assign now = site.data.papers | where: 'status', 'in-progress' | map: 'title' | uniq %}
+        {% assign later = site.data.papers | where: 'status', 'to-read' | map: 'title' | uniq %}
+        <div class="score">
+          <span
+            ><b>{{ done.size }}</b> read</span
+          >
+          <span
+            ><b>{{ now.size }}</b> in progress</span
+          >
+          <span
+            ><b>{{ later.size }}</b> to read</span
+          >
+        </div>
+      {% endif %}
       <p class="cap">{{ caption }}</p>
     </div>
     <div class="tip" hidden></div>
