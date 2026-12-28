@@ -9,3 +9,7 @@
   designers' files out of it.
 - Before committing: `uv run --no-project python _design_lab/tools/check_format.py`.
 - Preview: `_design_lab/tools/build_preview.py`, then `_design_lab/preview.cmd` or `preview_phone.cmd`.
+- Every page has its own header animation with words from that page; see "Headers, one per page" in `/site`.
+  Adding a series or a project means updating its header too.
+- For an update round follow "A round of updates" in `/site`: branch, preview, look at screenshots, ask, merge,
+  then check the live site.
