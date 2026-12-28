@@ -30,6 +30,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/notes/";
           },
+        },{id: "nav-paper-trail",
+          title: "Paper Trail",
+          description: "Academic papers I have read, am reading or plan to read, with notes in my own words.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/reading-list/";
+          },
         },{id: "nav-cv",
           title: "CV",
           description: "Experience and education",
