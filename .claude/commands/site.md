@@ -23,7 +23,7 @@ Load this full context before taking any action on the site.
 | `_config.yml`                        | Global Jekyll config (url, baseurl, plugins)                              |
 | `_data/socials.yml`                  | Social media links (CV, email, LinkedIn, Scholar, GitHub)                 |
 | `_data/series.yml`                   | Series metadata (id, title, subtitle, description, icon, url)             |
-| `_data/papers.yml`                   | Paper Trail: 68 papers with category, status, why, summary                |
+| `_data/papers.yml`                   | Paper Trail: the paper list (see Common Tasks to add one)                 |
 | `_pages/`                            | All static pages (about, notes, publications, projects, cv, series pages) |
 | `_posts/`                            | All blog posts — filename format `YYYY-MM-DD-Title.md`                    |
 | `_includes/`                         | Liquid partials (header.liquid, footer.liquid, etc.)                      |
@@ -370,6 +370,31 @@ Note: history shows `main` frequently gets bot commits ("Update Google Scholar c
 
 1. Add `nav: true` + `nav_order: N` + capitalized `title:` to the page's frontmatter.
 2. Run the formatting check.
+
+**Add or update a paper (Paper Trail):**
+
+1. Append to `_data/papers.yml` with the next `no` (file order is table order):
+
+   ```yaml
+   - "no": 69
+     category: RL
+     title: "Paper title"
+     authors: Surname et al.
+     journal: arXiv
+     year: 2026
+     link: https://arxiv.org/abs/...
+     why: "One or two sentences in Masoud's own words"
+     summary: ""
+     status: done
+   ```
+
+2. The header needs no prompt, video or code change: it is drawn from this file at build time.
+   - Its own sheet and timeline mark: `status` is `done` or `in-progress` **and** `why` is filled.
+   - `to-read` only raises that counter. `done` without `why` counts as read but has no sheet.
+   - Without `year` the paper goes under "n.d."; many there make the marks too thin to click.
+   - Most `to-read` entries have no `why` and no `year` yet: fill both when one is finished.
+3. Ask Masoud for the `why` sentence. Never write it for Masoud: the page says "notes in my own words".
+4. Run the formatting check, then the usual round (branch, preview, ask, merge).
 
 **Add a new project:**
 
