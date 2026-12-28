@@ -3,7 +3,7 @@ hero: game
 layout: page
 permalink: /notes/game-theory/
 title: "Game Theory"
-description: "Notes based on Osborne (2003) — An Introduction to Game Theory"
+description: "Notes based on Osborne (2003), An Introduction to Game Theory"
 nav: false
 ---
 

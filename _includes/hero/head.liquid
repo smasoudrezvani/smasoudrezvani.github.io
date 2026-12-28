@@ -50,8 +50,11 @@
     <h1>{{ hero.name }}</h1>
     <p class="hh-role">{{ page.subtitle }}</p>
     <p>{{ hero.intro }}</p>
+    {% if hero.status %}
+      <p class="hh-status">{{ hero.status }}</p>
+    {% endif %}
     <div class="hh-actions">
-      <a class="hh-main" href="#content">What I'm building</a>
+      <a class="hh-main" href="#content">Selected work</a>
       <a href="{{ '/cv/' | relative_url }}">CV</a>
       <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
     </div>

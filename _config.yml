@@ -8,10 +8,11 @@ middle_name:
 last_name: Rezvani
 
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Personal website of Masoud Rezvani (also known as Masoud Rezvaninejad) — Data Scientist, MBA, and Master's student at UvA. Research interests include AI, Deep Learning, LLMs, NLP, and MLOps.
+  Personal website of Masoud Rezvani (also published as Masoud Rezvaninejad). ML Engineer working on LLM post-training and
+  evaluation. MSc Data Science, University of Amsterdam.
 footer_text: >
   Made with ❤️
-keywords: "Masoud Rezvani, Masoud Rezvaninejad, data scientist, machine learning, deep learning, LLM, NLP, MLOps, AI, UvA, University of Amsterdam, Amsterdam, PhD"
+keywords: "Masoud Rezvani, Masoud Rezvaninejad, machine learning engineer, LLM post-training, GRPO, LoRA, text-to-SQL, Muon optimizer, model evaluation, fraud detection, learning to rank, Amsterdam"
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: 👨‍💻 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
@@ -198,7 +199,6 @@ exclude:
   - lighthouse_results/
   - package.json
   - package-lock.json
-  - _pages/about_einstein.md
   - purgecss.config.js
   - README.md
   - readme_preview/

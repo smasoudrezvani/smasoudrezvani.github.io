@@ -22,6 +22,6 @@
 - id: ddia
   title: "Designing Data-Intensive Applications"
   subtitle: "Kleppmann & Riccomini (2nd ed.)"
-  description: "Chapter-by-chapter notes on the engineering trade-offs behind modern data systems — from storage engines and data models to distributed consistency and stream processing."
+  description: "Chapter-by-chapter notes on the engineering trade-offs behind modern data systems, from storage engines and data models to distributed consistency and stream processing."
   icon: "fa-solid fa-database"
   url: /notes/ddia/

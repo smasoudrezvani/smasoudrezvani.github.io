@@ -104,7 +104,7 @@
   journal: archive
   year: 2013
   link: https://arxiv.org/abs/1301.3781
-  why: Learned embeddings — foundation of all modern NLP
+  why: Learned embeddings, the foundation of all modern NLP
   summary: vector("King")−vector("Man")+vector("Woman")≈vector("Queen")
   status: done
 - "no": 10
@@ -334,7 +334,7 @@
   journal: archive
   year: 2022
   link: https://arxiv.org/abs/2203.15556
-  why: Balance model size with data — changed how every lab trains
+  why: Balance model size with data; it changed how every lab trains
   summary: Training tokens ≈ 20 × number of parameters
   status: done
 - "no": 26
@@ -402,9 +402,9 @@
   journal: archive
   year: 2022
   link: https://arxiv.org/abs/2112.10752
-  why: How diffusion became practical — behind the images you generate
+  why: How diffusion became practical; it is behind the images you generate
   summary: "1.Train an autoencoder to compress images into a small, meaningful latent
-    space — do this once.
+    space; do this once.
 
     ↓
 
@@ -424,7 +424,7 @@
   year: 2015
   link: https://arxiv.org/abs/1505.04597
   why: introduced a highly efficient encoder-decoder architecture with skip connections,
-    enabling accurate image segmentation—particularly in medical imaging
+    enabling accurate image segmentation, particularly in medical imaging
   summary: "Contracting path (encoder) ↓\n            bottleneck\nExpanding path (decoder)\
     \ ↑"
   status: done
@@ -486,11 +486,11 @@
   journal: archive
   year: 2023
   link: https://arxiv.org/abs/2305.18290
-  why: Simpler alternative to RLHF — most open-source models use this now
+  why: Simpler alternative to RLHF; most open-source models use this now
   summary: ""
   status: to-read
 - "no": 36
-  category: ""
+  category: LLM
   title: LLaMA
   authors: Touvron et al.
   journal: ""
@@ -500,7 +500,7 @@
   summary: ""
   status: to-read
 - "no": 37
-  category: ""
+  category: LLM
   title: RAG (Retrieval-Augmented Generation)
   authors: Lewis et al.
   journal: ""
@@ -510,17 +510,17 @@
   summary: ""
   status: to-read
 - "no": 38
-  category: ""
+  category: LLM
   title: LLaVA (Visual Instruction Tuning)
   authors: Liu et al.
   journal: ""
   year: 2023
   link: https://arxiv.org/abs/2304.08485
-  why: Multimodal LLMs — simple and open
+  why: Multimodal LLMs, simple and open
   summary: ""
   status: to-read
 - "no": 39
-  category: ""
+  category: NN
   title: Mamba (State Space Models)
   authors: Gu & Dao
   journal: ""
@@ -530,7 +530,7 @@
   summary: ""
   status: to-read
 - "no": 40
-  category: ""
+  category: LLM
   title: DeepSeek-R1
   authors: DeepSeek-AI
   journal: ""
@@ -540,17 +540,17 @@
   summary: ""
   status: to-read
 - "no": 41
-  category: ""
+  category: CV
   title: Segment Anything (SAM)
   authors: Kirillov et al.
   journal: ""
   year: 2023
   link: https://arxiv.org/abs/2304.02643
-  why: Foundation model for vision — capstone for your vision interest
+  why: Foundation model for vision, a capstone for your vision interest
   summary: ""
   status: to-read
 - "no": 42
-  category: ""
+  category: NLP
   title: sentence bert
   authors: ""
   journal: ""
@@ -560,7 +560,7 @@
   summary: ""
   status: to-read
 - "no": 43
-  category: ""
+  category: LLM
   title: "Adaptive Inference-Time Compute: LLMs Can Predict if They Can Do Better,
     Even Mid-Generation"
   authors: ""
@@ -571,7 +571,7 @@
   summary: ""
   status: to-read
 - "no": 44
-  category: ""
+  category: GEN-AI
   title: Generative Modeling by Estimating Gradients of the Data Distribution
   authors: ""
   journal: ""
@@ -581,7 +581,7 @@
   summary: ""
   status: to-read
 - "no": 45
-  category: ""
+  category: GEN-AI
   title: Score-Based Generative Modeling through Stochastic Differential Equations
   authors: ""
   journal: ""
@@ -591,7 +591,7 @@
   summary: ""
   status: to-read
 - "no": 46
-  category: ""
+  category: ML
   title: Bayesian Learning via Stochastic Gradient Langevin Dynamics
   authors: ""
   journal: ""
@@ -601,7 +601,7 @@
   summary: ""
   status: to-read
 - "no": 47
-  category: ""
+  category: NLP
   title: "RoBERTa: A Robustly Optimized BERT Pretraining Approach"
   authors: ""
   journal: ""
@@ -611,7 +611,7 @@
   summary: ""
   status: to-read
 - "no": 48
-  category: ""
+  category: GEN-AI
   title: Flow Matching for Generative Modeling
   authors: Lipman et al.
   journal: ""
@@ -621,7 +621,7 @@
   summary: ""
   status: to-read
 - "no": 49
-  category: ""
+  category: GEN-AI
   title: An Introduction to Flow Matching and Diffusion Models
   authors: Peter Holderrieth, Ezra Erives
   journal: ""
@@ -631,7 +631,7 @@
   summary: ""
   status: to-read
 - "no": 50
-  category: ""
+  category: LLM
   title: Training Compute-Optimal Large Language Models
   authors: ""
   journal: ""
@@ -641,7 +641,7 @@
   summary: ""
   status: to-read
 - "no": 51
-  category: ""
+  category: LLM
   title: "DeepSeek LLM: Scaling Open-Source Language Models with Longtermism"
   authors: DeepSeek-AI et al.
   journal: ""
@@ -651,7 +651,7 @@
   summary: ""
   status: to-read
 - "no": 52
-  category: ""
+  category: LLM
   title: "BloombergGPT: A Large Language Model for Finance"
   authors: ""
   journal: ""
@@ -697,7 +697,7 @@
   summary: ""
   status: to-read
 - "no": 56
-  category: ""
+  category: Tabular
   title: "TabTransformer: Tabular Data Modeling Using Contextual Embeddings"
   authors: ""
   journal: ""
@@ -707,7 +707,7 @@
   summary: ""
   status: to-read
 - "no": 57
-  category: ""
+  category: Tabular
   title: "FT-Transformer: Resilient and Reliable Transformer with End-to-End Fault
     Tolerant Attention"
   authors: ""
@@ -718,7 +718,7 @@
   summary: ""
   status: to-read
 - "no": 58
-  category: ""
+  category: Tabular
   title: "SAINT: Improved Neural Networks for Tabular Data via Row Attention and Contrastive
     Pre-Training"
   authors: ""
@@ -729,7 +729,7 @@
   summary: ""
   status: to-read
 - "no": 59
-  category: ""
+  category: Tabular
   title: "TabPFN-2.5: Advancing the State of the Art in Tabular Foundation Models"
   authors: ""
   journal: ""
@@ -739,7 +739,7 @@
   summary: ""
   status: to-read
 - "no": 60
-  category: ""
+  category: Tabular
   title: Neural Oblivious Decision Ensembles for Deep Learning on Tabular Data
   authors: ""
   journal: ""
@@ -749,7 +749,7 @@
   summary: ""
   status: to-read
 - "no": 61
-  category: ""
+  category: Tabular
   title: "TabNet: Attentive Interpretable Tabular Learning"
   authors: ""
   journal: ""
@@ -759,7 +759,7 @@
   summary: ""
   status: to-read
 - "no": 62
-  category: ""
+  category: CV
   title: "MLP-Mixer: An all-MLP Architecture for Vision"
   authors: ""
   journal: ""
@@ -769,7 +769,7 @@
   summary: ""
   status: to-read
 - "no": 63
-  category: ""
+  category: Tabular
   title: "DeepGBM: A Deep Learning Framework Distilled by GBDT for Online Prediction
     Tasks"
   authors: ""
@@ -780,7 +780,7 @@
   summary: ""
   status: to-read
 - "no": 64
-  category: ""
+  category: xAI
   title: "Neural Additive Models: Interpretable Machine Learning with Neural Nets"
   authors: ""
   journal: ""
@@ -790,7 +790,7 @@
   summary: ""
   status: to-read
 - "no": 65
-  category: ""
+  category: xAI
   title: "NODE-GAM: Neural Generalized Additive Model for Interpretable Deep Learning"
   authors: ""
   journal: ""
@@ -800,12 +800,32 @@
   summary: ""
   status: to-read
 - "no": 66
-  category: ""
+  category: Tabular
   title: "TabDDPM: Modelling Tabular Data with Diffusion Models"
   authors: ""
   journal: ""
   year: null
   link: https://arxiv.org/abs/2209.15421
+  why: ""
+  summary: ""
+  status: to-read
+- "no": 67
+  category: RL
+  title: "Reinforcement Learning Finetunes Small Subnetworks in Large Language Models"
+  authors: Mukherjee et al.
+  journal: arXiv
+  year: 2025
+  link: https://arxiv.org/abs/2505.11711
+  why: ""
+  summary: ""
+  status: to-read
+- "no": 68
+  category: RL
+  title: "The Path Not Taken: RLVR Provably Learns Off the Principals"
+  authors: Zhu et al.
+  journal: arXiv
+  year: 2025
+  link: https://arxiv.org/abs/2511.08567
   why: ""
   summary: ""
   status: to-read

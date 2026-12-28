@@ -10,7 +10,7 @@
   {"id":"projects","label":"Projects","g":"projects","level":1,"r":12,"url":{{ '/projects/' | relative_url | jsonify }}},
   {"id":"notes","label":"Notes","g":"notes","level":1,"r":12,"url":{{ '/notes/' | relative_url | jsonify }}},
   {"id":"reading","label":"Reading list","g":"reading","level":1,"r":12,"url":{{ '/reading-list/' | relative_url | jsonify }}},
-  {"id":"research","label":"Publications","g":"research","level":1,"r":12,"url":{{ '/publications/' | relative_url | jsonify }}}
+  {"id":"research","label":"Research","g":"research","level":1,"r":12,"url":{{ '/publications/' | relative_url | jsonify }}}
   {%- for project in projects -%}
     ,{"id":"p{{ forloop.index0 }}","label":{{ project.title | jsonify }},"g":"projects","level":2,"r":7,"url":{{ project.url | relative_url | jsonify }}}
   {%- endfor -%}

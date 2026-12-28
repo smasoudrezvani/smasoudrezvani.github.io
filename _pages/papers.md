@@ -3,9 +3,8 @@ hero: reading
 layout: page
 permalink: /reading-list/
 title: Reading List
-description: ML/AI papers I have read, am reading, or plan to read — with summaries in my own words.
-nav: true
-nav_order: 2
+description: ML/AI papers I have read, am reading, or plan to read, with summaries in my own words.
+nav: false
 _styles: >-
   .post-header { display: none !important; }
   .papers-header { padding-top: 0.5rem; padding-bottom: 1rem; }

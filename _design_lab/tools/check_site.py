@@ -31,6 +31,10 @@ PAGES = {
     "ml-papers": "/notes/ml-papers/",
     "muon-post": "/blog/2026/muon-optimizer/",
     "cv": "/cv/",
+    "text2sql": "/projects/text2sql-grpo/",
+    "muon": "/projects/muon/",
+    "mind-ltr": "/projects/mind-ltr/",
+    "triage": "/projects/ticket-triage/",
 }
 SIZES = {
     "desktop": {"width": 1440, "height": 900},
@@ -196,7 +200,7 @@ def interactions(browser: Browser, base: str, report: Report) -> None:
         "() => document.querySelector('#content').getBoundingClientRect().top"
     )
     report.check(
-        "'What I'm building' scrolls to the text", 30 <= top <= 100, round(top)
+        "'Selected work' scrolls to the text", 30 <= top <= 100, round(top)
     )
 
     for path, canvas in [("/projects/", "#map canvas"), ("/notes/", "#orbit canvas")]:

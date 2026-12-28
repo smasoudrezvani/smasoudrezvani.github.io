@@ -1,9 +1,10 @@
 ---
 hero: video
 layout: about
-title: About
+title: Home
+seo_title: Masoud Rezvani | ML Engineer, LLM post-training
 permalink: /
-subtitle: ML Engineer | Data Scientist
+subtitle: ML Engineer working on LLM post-training and evaluation
 
 profile:
   align: right
@@ -17,7 +18,7 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 
 announcements:
-  enabled: false # includes a list of news items
+  enabled: true # includes a list of news items
   scrollable: true # adds a vertical scroll bar if there are more than 3 news items
   limit: 5 # leave blank to include all the news in the `_news` folder
 
@@ -27,12 +28,15 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I am **Masoud Rezvani** (Masoud Rezvaninejad), an ML Engineer with 5+ years in data, ~3 of them deploying and operating production ML systems. MSc in Data Science from the University of Amsterdam. Currently an **AI Engineer Intern at Talk360**; previously fraud-detection and pricing models at **Baly.iq** and **Snapp!** scoring \~200K trips/day (\~$500K/year prevented losses).
+I am Masoud Rezvani, an ML engineer with 5+ years in data. For about 3 of them I ran production ML at Snapp! and Baly: fraud models scoring about 200,000 trips a day and surge pricing in 10 cities. Now I work on LLM post-training. I trained a 3B model with supervised fine-tuning and GRPO for text-to-SQL, and I report every result with paired tests. MSc in Data Science, University of Amsterdam, with a thesis on the Muon optimizer.
 
-**What I'm building:**
+Based in Amsterdam. Open to ML Engineer, Research Engineer and Applied Scientist roles.
 
-- **[Learning-to-Rank News Recommender](https://github.com/smasoudrezvani/mind-ltr)** — hybrid BM25 + FAISS candidate generation into a LambdaMART ranker with MMR diversity; position-bias correction via IPW (+6% NDCG@10).
-- **[LLM Support-Ticket Triage](https://github.com/smasoudrezvani/llm-ticket-triage)** — Llama-3.2-3B fine-tuned with 4-bit QLoRA for structured-JSON classification (99% eval token accuracy, 0.75% of params trained).
-- **Production RAG at Talk360** — hybrid retrieval + cross-encoder reranking, 98% faithfulness, prompt-injection defenses.
+**Selected work:**
 
-Published in _Expert Systems with Applications_ (2025): **WDAE-GAN** for credit-card fraud detection ([DOI](https://doi.org/10.1016/j.eswa.2025.130078)).
+- **[RL fine-tuning for text-to-SQL](/projects/text2sql-grpo/)**: LoRA SFT, then GRPO on Ministral 3 3B. Execution accuracy on BIRD dev went from 36.0% to 54.6% on 11 databases never seen in training.
+- **[The Muon optimizer](/projects/muon/)** (MSc thesis, preprint in preparation): when does Muon beat AdamW, and why?
+- **[Learning-to-rank news recommender](/projects/mind-ltr/)**: LambdaRank written from scratch and position-bias correction, which raised NDCG@10 from 0.745 to 0.802 in a controlled synthetic experiment.
+- **[LLM support-ticket triage](/projects/ticket-triage/)**: Llama-3.2-3B with 4-bit QLoRA; 99% eval token accuracy with 0.75% of parameters trained.
+- **Open source:** two bug-fix pull requests to vLLM under review: structured output with `choice` ([#75850](https://github.com/vllm-project/vllm/pull/75850)) and LoRA on Phi-3 and GPT-BigCode attention ([#77599](https://github.com/vllm-project/vllm/pull/77599)).
+- **Paper:** [WDAE-GAN](https://doi.org/10.1016/j.eswa.2025.130078), a model for credit card fraud detection, in _Expert Systems with Applications_.
