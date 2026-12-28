@@ -1,5 +1,5 @@
 ---
-hero: map
+hero: projects
 layout: page
 title: Projects
 permalink: /projects/

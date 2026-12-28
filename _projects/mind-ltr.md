@@ -1,5 +1,7 @@
 ---
 layout: page
+short_title: Learning to rank
+tags_line: LambdaRank, position bias
 title: Learning-to-rank news recommender
 description: LambdaRank from scratch and position-bias correction, tested against a simulator with known relevance
 importance: 3

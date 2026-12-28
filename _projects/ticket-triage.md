@@ -1,5 +1,7 @@
 ---
 layout: page
+short_title: Ticket triage
+tags_line: QLoRA, structured JSON
 title: LLM support-ticket triage
 description: Llama-3.2-3B with 4-bit QLoRA that turns a support ticket into structured JSON
 importance: 4

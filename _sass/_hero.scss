@@ -301,6 +301,12 @@ html[data-theme="light"] {
   }
 }
 
+/* These two keep their drawings clear of the text, so they need no fade. */
+.hero-full[data-scene="blog"] .scrim,
+.hero-full[data-scene="projects"] .scrim {
+  display: none;
+}
+
 /* ---------------------------------------------------------------- inner pages */
 .hero-full {
   position: relative;
