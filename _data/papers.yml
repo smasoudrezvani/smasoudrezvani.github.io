@@ -531,14 +531,18 @@
   status: to-read
 - "no": 40
   category: LLM
-  title: DeepSeek-R1
+  title: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning"
   authors: DeepSeek-AI
   journal: ""
   year: 2025
   link: https://arxiv.org/abs/2501.12948
-  why: Cheap frontier models + reasoning via RL
-  summary: ""
-  status: to-read
+  why: Cheap frontier models + reasoning can be trained with rewards a program can check
+  summary: >-
+    Problem: human-written reasoning is costly and limits the model.<br>
+    Idea: reward only checkable results, and let reasoning grow.<br>
+    Result: on the AIME math test, R1-Zero rose from 16% to 78%. R1 is on par with OpenAI's o1 on math.<br>
+    Weak spot: the final R1 loses to R1-Zero on some reasoning tests, and several changes are mixed, so causes are hard to separate.
+  status: done
 - "no": 41
   category: CV
   title: Segment Anything (SAM)
