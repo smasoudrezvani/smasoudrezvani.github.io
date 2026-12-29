@@ -371,7 +371,7 @@ Note: history shows `main` frequently gets bot commits ("Update Google Scholar c
 1. Add `nav: true` + `nav_order: N` + capitalized `title:` to the page's frontmatter.
 2. Run the formatting check.
 
-**Add or update a paper (Paper Trail):**
+**Add or update a paper (Paper Trail):** the `/paper` skill (`.claude/skills/paper/`) has the full route.
 
 1. Append to `_data/papers.yml` with the next `no` (file order is table order):
 
