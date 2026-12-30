@@ -184,6 +184,7 @@ kramdown:
 include: ["_pages", "_scripts"]
 exclude:
   - AGENTS.md
+  - ANALYTICS.md
   - bin/
   - CLAUDE.md
   - CONTRIBUTING.md
@@ -202,6 +203,9 @@ exclude:
   - purgecss.config.js
   - README.md
   - readme_preview/
+  - requirements.txt
+  - SEO.md
+  - TROUBLESHOOTING.md
   - vendor
 keep_files:
   - CNAME
